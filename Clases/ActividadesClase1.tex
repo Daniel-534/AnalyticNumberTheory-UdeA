@@ -1,0 +1,169 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[spanish]{babel}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{spanish}
+  \setmainfont{Latin Modern Roman}
+\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{0.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Grupo de Estudio: Teoría Analítica de Números}
+\fancyhead[R]{\small\today}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\small Grupo de Estudio: Teoría Analítica de Números}
+  \fancyhead[R]{\small\today}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{observacion}{Observación}
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Ord}{\mathrm{Ord}}
+
+\title{Actividades de la Clase 1\\\large Teoría de conjuntos}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\noindent{\small Autor: Daniel Soto Villada}\par
+
+\section{Reducción al absurdo}
+
+\begin{teorema}
+    Para cualesquiera proposiciones $P$ y $R$,
+    \[
+      \bigl(\neg P\to(R\land\neg R)\bigr)\to P.
+    \]
+\end{teorema}
+
+\begin{proof}
+    Simplificamos la proposición inicial paso a paso:
+    \begin{align*}
+      &\bigl(\neg P\to(R\land\neg R)\bigr)\to P\\
+      &\Longleftrightarrow (\neg P\to\bot)\to P
+        &&\text{porque }R\land\neg R\text{ es una contradicción}\\
+      &\Longleftrightarrow \neg(\neg P\to\bot)\lor P
+        &&\text{pues }A\to B\Longleftrightarrow\neg A\lor B\\
+      &\Longleftrightarrow \neg(\neg\neg P\lor\bot)\lor P
+        &&\text{aplicando la misma equivalencia a la implicación interior}\\
+      &\Longleftrightarrow \neg\neg\neg P\lor P
+        &&\text{porque }Q\lor\bot\Longleftrightarrow Q\\
+      &\Longleftrightarrow \neg P\lor P
+        &&\text{por la ley clásica de triple negación}\\
+      &\Longleftrightarrow \top
+        &&\text{por el principio del tercero excluido}.
+    \end{align*}
+    La proposición inicial es equivalente a una tautología; por tanto, el
+    esquema de reducción al absurdo queda demostrado.
+\end{proof}
+
+
+\section{El conjunto vacío está incluido en todo conjunto}
+
+\begin{teorema}
+    Para todo conjunto $A$, se cumple $\varnothing\subseteq A$.
+\end{teorema}
+
+\begin{proof}[Demostración]
+    Por la definición de inclusión de conjuntos, para demostrar
+    $\varnothing\subseteq A$ basta comprobar que todo elemento de
+    $\varnothing$ pertenece a $A$. Procedemos por reducción al absurdo y
+    suponemos que $\varnothing\nsubseteq A$. Entonces existe un elemento $x$
+    que pertenece a $\varnothing$ y no pertenece a $A$; es decir,
+    \[
+      x\in\varnothing,\qquad x\notin A.
+    \]
+    Pero el conjunto vacío no tiene elementos, así que $x\notin\varnothing$.
+    Esto contradice que $x\in\varnothing$. Por tanto, la suposición
+    $\varnothing\nsubseteq A$ es falsa y concluimos que
+    \[
+      \varnothing\subseteq A.
+    \]
+\end{proof}
+
+\section{Propuesta para la clase 2}
+
+Revisar las siguientes paradojas y ver qué es lo que nos lleva a una contradicicon
+
+\subsection{Teorema de Cantor--Bernstein}
+
+Se propone estudiar el teorema de Cantor--Bernstein, que establece que si
+existen inyecciones
+$f\colon A\to B$ y $g\colon B\to A$, entonces existe una biyección entre
+$A$ y $B$. Así, ambos conjuntos tienen la misma cardinalidad, pues se dice que
+$A$ y $B$ son equipotentes, y se escribe $A\sim B$ (o $|A|=|B|$), cuando
+existe una biyección $f\colon A\to B$. Para comparar cardinalidades, se escribe
+$|A|\leq |B|$ si existe una inyección de $A$ en $B$. Este resultado permite
+comparar conjuntos infinitos y muestra por qué un conjunto infinito puede
+tener la misma cardinalidad que un subconjunto propio suyo.
+
+\subsection{Paradoja de Russell}
+
+La comprensión irrestricta sugeriría que existe el conjunto
+\[
+  R=\{x:x\notin x\},
+\]
+formado por todos los conjuntos que no son elementos de sí mismos. Si $R$
+existiera, al preguntar si $R\in R$ y aplicar su propia definición,
+obtendríamos
+\[
+  R\in R\quad\Longleftrightarrow\quad R\notin R.
+\]
+Si $R\in R$, la definición exige que $R\notin R$; y si $R\notin R$, la
+definición exige que $R\in R$. En ambos casos aparece una contradicción.
+Por ello, la comprensión irrestricta no puede ser un principio válido para
+formar conjuntos.
+
+\subsection{Paradoja de Burali--Forti}
+
+Supongamos que existe un conjunto $\Omega$ formado por todos los ordinales:
+\[
+  \Omega=\{\alpha:\alpha\text{ es un ordinal}\}.
+\]
+Este conjunto sería transitivo: si $\beta\in\Omega$ y $\alpha\in\beta$,
+como $\beta$ es ordinal, también $\alpha$ es ordinal y, por tanto,
+$\alpha\in\Omega$. Un conjunto transitivo cuyos elementos son ordinales es,
+a su vez, un ordinal. Así, $\Omega$ sería un ordinal. Pero $\Omega$ contiene
+todos los ordinales; en particular, tendría que cumplirse $\Omega\in\Omega$,
+lo cual es imposible para un ordinal. Por tanto, no existe un conjunto de todos
+los ordinales.
+
+\subsection{Paradoja de Cantor}
+
+Supongamos que existe un conjunto universal $V$ que contiene todos los
+conjuntos:
+\[
+  V=\{x:x=x\}.
+\]
+Entonces todo subconjunto de $V$ sería también un elemento de $V$, de modo que
+$\Pow(V)\subseteq V$. La inclusión da una inyección de $\Pow(V)$ en $V$ y,
+por consiguiente, $\card{\Pow(V)}\leq\card{V}$. Sin embargo, el teorema de
+Cantor afirma que el conjunto potencia de cualquier conjunto tiene cardinalidad
+estrictamente mayor:
+\[
+  \card{\Pow(V)}>\card{V}.
+\]
+Las dos desigualdades se contradicen. Luego no existe un conjunto universal.
+
+\end{document}
