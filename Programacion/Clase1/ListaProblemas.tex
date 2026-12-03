@@ -1,0 +1,56 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\urlstyle{same}
+
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\title{Problemas de programación por clase}
+\author{Grupo de Estudio de Teoría Analítica de Números}
+\date{}
+
+\begin{document}
+\maketitle
+
+\small
+\begin{longtable}{@{}C{0.06\textwidth}L{0.12\textwidth}C{0.10\textwidth}L{0.29\textwidth}L{0.35\textwidth}@{}}
+\caption{Listado de problemas de programación}\label{tab:problemas-programacion}\\
+\toprule
+Clase & Plataforma & ID & Problema & Tema \\
+\midrule
+\endfirsthead
+\multicolumn{5}{c}{\tablename\ \thetable{} -- continuación}\\
+\toprule
+Clase & Plataforma & ID & Problema & Tema \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+
+1 & Codeforces & \texttt{443A} & \href{https://codeforces.com/problemset/problem/443/A}{Anton and Letters} & Conjuntos, elementos distintos y cardinalidad \\
+1 & Codeforces & \texttt{520A} & \href{https://codeforces.com/problemset/problem/520/A}{Pangram} & Universo finito, alfabeto y cobertura de un conjunto \\
+1 & LeetCode & \texttt{349} & \href{https://leetcode.com/problems/intersection-of-two-arrays/description/}{Intersection of Two Arrays} & Intersección de conjuntos \\
+1 & LeetCode & \texttt{986} & \href{https://leetcode.com/problems/interval-list-intersections/description/}{Interval List Intersections} & Intersección de intervalos \\
+1 & LeetCode & \texttt{2215} & \href{https://leetcode.com/problems/find-the-difference-of-two-arrays/description/}{Find the Difference of Two Arrays} & Diferencia de conjuntos \\
+1 & LeetCode & \texttt{201} & \href{https://leetcode.com/problems/bitwise-and-of-numbers-range/description/}{Bitwise AND of Numbers Range} & Operaciones bit a bit en un rango \\
+1 & Codeforces & \texttt{280A} & \href{https://codeforces.com/problemset/problem/280/A}{Rectangle Puzzle} & Geometría y optimización \\
+1 & Codeforces & \texttt{268A} & \href{https://codeforces.com/problemset/problem/268/A}{Games} & Conteo de pares entre dos colecciones \\
+1 & LeetCode & \texttt{1726} & \href{https://leetcode.com/problems/tuple-with-same-product/description/}{Tuple with Same Product} & Pares ordenados, productos iguales y conteo de tuplas \\
+1 & Codeforces & \texttt{228A} & \href{https://codeforces.com/problemset/problem/228/A}{Is your horseshoe on the other hoof?} & Elementos distintos y cardinalidad \\
+
+\end{longtable}
+\end{document}
