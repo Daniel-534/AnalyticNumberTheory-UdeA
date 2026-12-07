@@ -1,0 +1,581 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{contour}
+\contourlength{0.35pt}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc,angles,quotes,positioning}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{microtype}
+
+\definecolor{Ink}{HTML}{18312B}
+\definecolor{Green}{HTML}{16734A}
+\definecolor{PaleGreen}{HTML}{E8F2EC}
+\definecolor{Orange}{HTML}{D97724}
+\definecolor{PaleOrange}{HTML}{FCEBD9}
+\definecolor{CodeBackground}{HTML}{F4F6F5}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\color{Ink}
+
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!65!black}\bfseries,
+  commentstyle=\color{Green!80!black}\itshape,
+  stringstyle=\color{Orange!80!black},
+  backgroundcolor=\color{CodeBackground},
+  frame=single,
+  rulecolor=\color{black!15},
+  numbers=left,
+  numberstyle=\tiny\color{black!50},
+  numbersep=8pt,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=4
+}
+
+\title{Solución matemática y algorítmica\\\large Codeforces 280A: Rectangle Puzzle}
+\author{Desarrollo paso a paso}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\colorbox{PaleGreen}{\parbox{0.91\textwidth}{\centering
+\textbf{Objetivo.} Calcular el área común de dos rectángulos de lados $w$ y $h$,
+con el mismo centro; uno está alineado con los ejes y el otro se obtiene al
+rotarlo un ángulo $\alpha$.}}
+\end{center}
+
+El enunciado oficial da $1\leq w,h\leq 10^6$, $0\leq\alpha\leq180$ grados y
+acepta un error absoluto o relativo de hasta $10^{-6}$. La solución de abajo
+modela exactamente la región de intersección y calcula su área mediante
+recorte de polígonos convexos.\footnote{Enunciado oficial de Codeforces:
+\url{https://codeforces.com/problemset/problem/280/A}.}
+
+\section{Modelo geométrico}
+
+Ubicamos el centro común de los rectángulos en el origen. Denotemos por $A$ al
+rectángulo alineado con los ejes y por $B$ al rectángulo rotado. En coordenadas
+cartesianas,
+\[
+ A=\left\{(x,y): |x|\leq\frac w2,\quad |y|\leq\frac h2\right\}.
+\]
+Sea $\theta=\alpha\pi/180$ el ángulo en radianes. La rotación de un punto
+$(u,v)$ alrededor del origen es
+\[
+ \begin{pmatrix}x\\y\end{pmatrix}
+ =\begin{pmatrix}\cos\theta&-\sin\theta\\
+                  \sin\theta& \cos\theta\end{pmatrix}
+   \begin{pmatrix}u\\v\end{pmatrix}.
+\]
+Aquí $(u,v)$ son las coordenadas antes de rotar. Como la matriz de rotación es
+ortogonal, su inversa es su traspuesta, de modo que las coordenadas locales de
+un punto $(x,y)$ en el sistema del rectángulo rotado son
+\[
+ u=x\cos\theta+y\sin\theta,
+ \qquad
+ v=-x\sin\theta+y\cos\theta.
+\]
+Por consiguiente, pertenecer a $B$ equivale a satisfacer
+\[
+ |x\cos\theta+y\sin\theta|\leq\frac w2,
+ \qquad
+ |-x\sin\theta+y\cos\theta|\leq\frac h2.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Latex]
+  % La región verde se obtiene recortando el rectángulo rotado por el no rotado.
+  \begin{scope}
+    \clip (-3,-2) rectangle (3,2);
+    \begin{scope}[rotate=30]
+      \fill[Green!24] (-3,-2) rectangle (3,2);
+    \end{scope}
+  \end{scope}
+  \draw[->,black!65] (-3.55,0)--(3.75,0) node[right] {\contour{white}{$x$}};
+  \draw[->,black!65] (0,-2.45)--(0,2.65) node[above] {\contour{white}{$y$}};
+  \draw[very thick,Green] (-3,-2) rectangle (3,2);
+  \begin{scope}[rotate=30]
+    \draw[very thick,Orange] (-3,-2) rectangle (3,2);
+  \end{scope}
+  \fill (0,0) circle (1.7pt) node[below left] {\contour{white}{$O$}};
+  \node[Green!80!black,align=center] at (-1.85,1.55) {\contour{white}{$A$}\\\contour{white}{rectángulo alineado}};
+  \node[Orange!90!black,align=center] at (2.65,2.65) {\contour{white}{$B$}\\\contour{white}{rectángulo rotado}};
+  \node[align=center] at (0.5,-1.55) {\contour{white}{intersección}\\\contour{white}{(área buscada)}};
+  \draw[->,thick,Orange] (0.95,0) arc[start angle=0,end angle=30,radius=0.95];
+  \node[Orange!90!black] at (1.22,0.38) {\contour{white}{$\alpha$}};
+\end{tikzpicture}
+\caption{Ejemplo con $w=6$, $h=4$ y $\alpha=30^\circ$. La zona verde es la parte común.}
+\label{fig:interseccion}
+\end{figure}
+
+\section{Convertir el rectángulo rotado en semiplanos}
+
+Una desigualdad con valor absoluto representa dos desigualdades lineales. Por
+ejemplo, $|q|\leq c$ equivale a $q\leq c$ y $-q\leq c$. Así, $B$ es la
+intersección de estos cuatro semiplanos:
+\begin{align*}
+ x\cos\theta+y\sin\theta&\leq w/2, &
+ -x\cos\theta-y\sin\theta&\leq w/2,\\
+ -x\sin\theta+y\cos\theta&\leq h/2, &
+ x\sin\theta-y\cos\theta&\leq h/2.
+\end{align*}
+Cada semiplano tiene la forma
+\[
+ H=\{(x,y): ax+by\leq c\}.
+\]
+Por lo tanto, la región pedida puede escribirse como
+\[
+ A\cap B=A\cap H_1\cap H_2\cap H_3\cap H_4.
+\]
+Esto da una estrategia directa: empezamos con el polígono $A$ y lo recortamos
+una vez por cada uno de los cuatro semiplanos.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Latex]
+  \draw[->,black!60] (-3.6,0)--(3.7,0) node[right] {\contour{white}{$x$}};
+  \draw[->,black!60] (0,-2.55)--(0,3.05) node[above] {\contour{white}{$y$}};
+  \fill[PaleGreen] (-3,-2) rectangle (3,2);
+  \draw[thick,Green] (-3,-2) rectangle (3,2);
+  % Frontera x cos(30)+y sin(30)=3: pasa por (3,0) y (2.309,2).
+  \draw[very thick,Orange] (3,0)--(2.3094,2);
+  \node[Orange!90!black,align=right,anchor=south east] at (3.45,2.35)
+    {\contour{white}{$x\cos\theta+y\sin\theta=w/2$}};
+  \draw[->,thick,Green!80!black] (1.3,-0.8)--(0.35,-0.8);
+  \node[Green!80!black,align=center] at (-1.0,-1.2)
+    {\contour{white}{lado que satisface}\\\contour{white}{$x\cos\theta+y\sin\theta\leq w/2$}};
+  \node[below] at (0,-2.25) {\contour{white}{Se conservan los puntos del lado marcado}};
+\end{tikzpicture}
+\caption{Un paso de recorte: una recta divide el plano en dos semiplanos; se conserva el que cumple la desigualdad.}
+\label{fig:semiplano}
+\end{figure}
+
+\section{Cómo se recorta un polígono}
+
+Supongamos que tenemos un polígono convexo cuyos vértices están ordenados
+alrededor de su borde y queremos conservar solo los puntos que cumplen
+$ax+by\leq c$. Para un punto $P=(x,y)$ definimos su valor con signo
+\[
+ d(P)=ax+by-c.
+\]
+Entonces $P$ queda dentro del semiplano exactamente cuando $d(P)\leq0$.
+
+Recorremos cada arista dirigida desde un vértice $S$ hasta el siguiente vértice
+$E$. Según si sus extremos están dentro o fuera, actualizamos la lista de
+vértices:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$S$ & $E$ & Vértices que se agregan al polígono nuevo \\
+\midrule
+Dentro & Dentro & $E$ \\
+Dentro & Fuera & el punto de cruce $I$ \\
+Fuera & Dentro & $I$ y luego $E$ \\
+Fuera & Fuera & ninguno \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Si el segmento cruza la frontera, cualquier punto del segmento se expresa como
+\[
+ P(t)=S+t(E-S),\qquad 0\leq t\leq1.
+\]
+La función $d$ es lineal sobre el segmento. Imponiendo $d(P(t))=0$ obtenemos
+\[
+ t=\frac{d(S)}{d(S)-d(E)},
+ \qquad
+ I=S+t(E-S).
+\]
+Así se calcula la intersección exacta del segmento con la recta límite. Después
+se repite el recorte con cada uno de los cuatro semiplanos de $B$.
+
+\section{Calcular el área del polígono final}
+
+Sean $(x_1,y_1),\ldots,(x_n,y_n)$ los vértices del polígono resultante en orden
+cíclico. La fórmula del cordón da su área:
+\[
+ \operatorname{Area}
+ =\frac12\left|
+ \sum_{i=1}^{n}\bigl(x_i y_{i+1}-y_i x_{i+1}\bigr)
+ \right|,
+ \qquad (x_{n+1},y_{n+1})=(x_1,y_1).
+\]
+El valor absoluto permite usar la fórmula sin importar si el recorrido de los
+vértices quedó en sentido horario o antihorario. Si quedan menos de tres
+vértices, el área es cero.
+
+\section{Algoritmo completo y justificación}
+
+\begin{enumerate}
+  \item Construir los cuatro vértices del rectángulo $A$ en sentido antihorario:
+  \[
+    (-w/2,-h/2),\ (w/2,-h/2),\ (w/2,h/2),\ (-w/2,h/2).
+  \]
+  \item Calcular $\cos\theta$ y $\sin\theta$.
+  \item Formar las cuatro desigualdades lineales de $B$.
+  \item Recortar sucesivamente el polígono por cada semiplano.
+  \item Aplicar la fórmula del cordón al polígono final.
+\end{enumerate}
+
+\textbf{Por qué es correcto.} Inicialmente, el polígono es exactamente $A$.
+Cada operación de recorte reemplaza el polígono por su intersección con uno de
+los semiplanos, sin quitar ningún punto que satisfaga la desigualdad y sin
+conservar puntos que la incumplan. Al terminar los cuatro recortes, el conjunto
+obtenido es $A\cap H_1\cap H_2\cap H_3\cap H_4=A\cap B$, que es precisamente
+la región solicitada. La fórmula del cordón calcula el área de ese polígono.
+
+El polígono inicial tiene cuatro vértices; la intersección de dos rectángulos
+convexos tiene como máximo ocho. Por ello, solo se procesan un número constante
+de vértices: el tiempo y la memoria son $O(1)$.
+
+\textbf{Casos de control.} Si $\alpha=0^\circ$ o $180^\circ$, los rectángulos
+coinciden y el área es $wh$. Si $\alpha=90^\circ$, los lados quedan
+intercambiados respecto de los ejes y el área común es $\min(w,h)^2$. El código
+resuelve estos casos directamente para evitar errores numéricos innecesarios.
+
+\section{Verificación con los ejemplos}
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Entrada $(w,h,\alpha)$ & Área calculada & Salida esperada \\
+\midrule
+$(1,1,45)$ & $0.828427125$ & $0.828427125$ \\
+$(6,4,30)$ & $19.668384925$ & $19.668384925$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La salida se imprime con diez cifras decimales, lo que supera la precisión
+exigida. Para compilar este archivo en una instalación estándar de LaTeX se
+puede ejecutar \texttt{pdflatex documento.tex}.
+
+
+\section{Solución alternativa: análisis geométrico por casos}
+
+El tutorial propone aprovechar la simetría de los rectángulos y separar el
+análisis según el ángulo. Esta vía evita construir explícitamente todos los
+vértices de la intersección y conduce a fórmulas cerradas. La desarrollamos
+primero para $0^\circ\leq\alpha\leq90^\circ$; más adelante reducimos el resto
+de los ángulos a este intervalo.
+
+\subsection{Caso particular: dos cuadrados}
+
+Si $w=h=L$, el área de intersección es el área $S=L^2$ de uno de los cuadrados
+menos las cuatro regiones triangulares congruentes que quedan fuera de la
+intersección. Si cada una tiene área $T$, entonces
+\[
+  A_{\cap}=S-4T.
+\]
+La simetría garantiza que las cuatro esquinas contribuyen por igual. Para
+obtener una fórmula para $T$ (y generalizar el argumento al rectángulo),
+conviene usar coordenadas alineadas con los ejes de simetría de la intersección.
+
+\subsection{Sistema de coordenadas adaptado a la simetría}
+
+Supongamos primero que $w\geq h$ y escribamos $W=w$ y $H=h$. Si $w<h$,
+intercambiar los nombres de los lados no cambia el área, así que en general
+podemos tomar
+\[
+  W=\max(w,h),\qquad H=\min(w,h).
+\]
+Sea $\delta=\alpha$ cuando $\alpha\leq90^\circ$, y
+$\delta=180^\circ-\alpha$ cuando $\alpha>90^\circ$. Reflejar toda la figura
+respecto al eje horizontal deja fijo el rectángulo no rotado y transforma la
+orientación $\alpha$ en $-\alpha$. Como un rectángulo es invariante bajo
+giros de $180^\circ$, esta última orientación equivale a $180^\circ-\alpha$;
+por tanto, basta considerar $0^\circ\leq\delta\leq90^\circ$.
+
+Giramos los ejes un ángulo $\varphi=\delta/2$ y llamamos $(X,Y)$ a las nuevas
+coordenadas. En este sistema, los lados largos de los dos rectángulos quedan
+inclinados en $+\varphi$ y $-\varphi$. La región común es simétrica respecto a
+ambos ejes nuevos; por ello, su área es cuatro veces el área de la parte que
+queda en el primer cuadrante $X,Y\geq0$.
+
+Definamos $c=\cos\varphi$ y $s=\sin\varphi$; como $0\leq\varphi\leq45^\circ$,
+$c\geq s\geq0$. Para el rectángulo orientado en $+\varphi$, las
+coordenadas de un punto $(X,Y)$ en sus direcciones longitudinal y transversal
+son
+\[
+  u_+=cX+sY,\qquad v_+=-sX+cY.
+\]
+Para el rectángulo orientado en $-\varphi$, son
+\[
+  u_-=cX-sY,\qquad v_-=sX+cY.
+\]
+En el primer cuadrante, los valores absolutos mayores entre los dos
+rectángulos son $cX+sY$ para la dirección longitudinal y $sX+cY$ para la
+transversal. Por ello, que el punto pertenezca a ambos rectángulos equivale a
+\[
+  cX+sY\leq\frac W2,\qquad sX+cY\leq\frac H2.
+\]
+Así, basta calcular el área del recinto del primer cuadrante limitado por
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.82,>=Latex]
+  \begin{scope}
+    \fill[PaleGreen] (0,0)--(3.106,0)--(2.748,1.334)--(0,2.071)--cycle;
+    \draw[->,black!65] (0,0)--(4.1,0) node[right] {\contour{white}{$X$}};
+    \draw[->,black!65] (0,0)--(0,2.9) node[above] {\contour{white}{$Y$}};
+    \draw[very thick,Orange] (3.106,0)--(2.748,1.334)--(2.4,2.65);
+    \draw[very thick,Green] (0,2.071)--(2.748,1.334)--(3.65,1.09);
+    \node[anchor=south] at (1.8,3.15) {\contour{white}{Caso I: $\delta<\beta$}};
+    \node[Orange!90!black,rotate=-20] at (2.75,2.15) {\contour{white}{$cX+sY=W/2$}};
+    \node[Green!80!black,rotate=-15] at (1.05,1.88) {\contour{white}{$sX+cY=H/2$}};
+  \end{scope}
+  \begin{scope}[xshift=5.2cm]
+    \fill[PaleGreen] (0,0)--(3.111,0)--(0,2.611)--cycle;
+    \draw[->,black!65] (0,0)--(4.2,0) node[right] {\contour{white}{$X$}};
+    \draw[->,black!65] (0,0)--(0,3.0) node[above] {\contour{white}{$Y$}};
+    \draw[very thick,Green] (0,2.611)--(3.111,0);
+    \draw[thick,dashed,Orange] (1.3,3.0)--(3.916,0);
+    \node[anchor=south] at (1.9,3.15) {\contour{white}{Caso II: $\delta>\beta$}};
+    \node[Green!80!black,rotate=-40] at (0.88,2.13) {\contour{white}{$sX+cY=H/2$}};
+    \node[Orange!90!black,rotate=-48] at (2.65,1.55) {\contour{white}{$cX+sY=W/2$}};
+  \end{scope}
+\end{tikzpicture}
+\caption{Región común en el primer cuadrante de los ejes bisectores.
+En el caso I, ambas rectas limitan la región; en el caso II, la recta
+naranja queda fuera del triángulo verde y deja de ser una restricción activa.}
+\label{fig:casos-bisectores}
+\end{figure}
+
+los ejes y estas dos rectas.
+
+\subsection{Ángulo crítico y primer caso}
+
+Las rectas frontera se cortan en
+\[
+  X_0=\frac{Wc-Hs}{2\cos\delta},
+  \qquad
+  Y_0=\frac{Hc-Ws}{2\cos\delta},
+\]
+pues $c^2-s^2=\cos(2\varphi)=\cos\delta$. El cruce está en el primer
+cuadrante mientras $Y_0\geq0$, es decir,
+\[
+  Hc\geq Ws
+  \quad\Longleftrightarrow\quad
+  \tan\varphi\leq\frac HW.
+\]
+El valor límite es, entonces,
+\[
+  \boxed{\beta=2\arctan\!\left(\frac HW\right)}.
+\]
+Este es el ángulo de transición indicado en el tutorial. Para
+$0\leq\delta\leq\beta$, la región del primer cuadrante es un cuadrilátero:
+sus vértices son el origen, los dos puntos donde las rectas cortan los ejes y
+el punto $(X_0,Y_0)$ donde se cruzan. Al descomponerlo en dos triángulos,
+obtenemos
+\begin{align*}
+  A_{\cap}
+  &=4\cdot\frac12\left(
+      \frac{W}{2c}Y_0+X_0\frac{H}{2c}
+    \right)\\
+  &=\boxed{
+      \frac{2WHc-(W^2+H^2)s}{2c\cos\delta}
+    }.
+\end{align*}
+La expresión vale también en $\delta=0$ y da $A_{\cap}=WH$, como debe ser.
+Cuando $W=H=L$, siempre se está en este caso, pues $\beta=90^\circ$. La
+fórmula se reduce a
+\[
+  A_{\cap}=\frac{L^2}{c(c+s)},
+  \qquad
+  T=\frac{L^2-A_{\cap}}4,
+\]
+que hace explícita la regla $S-4T$ del caso cuadrado.
+
+\subsection{Segundo caso: una restricción deja de ser activa}
+
+Si $\beta\leq\delta\leq90^\circ$, entonces $\tan\varphi\geq H/W$. Las dos
+rectas ya no se cortan en el primer cuadrante: la condición
+$sX+cY\leq H/2$ limita toda la región a un triángulo rectángulo cuyos
+catetos miden
+\[
+  \frac{H}{2s}\quad\text{y}\quad\frac{H}{2c}.
+\]
+En este intervalo, la otra restricción $cX+sY\leq W/2$ no recorta el
+triángulo. Como su lado izquierdo es lineal, su máximo en ese triángulo se
+alcanza en alguno de sus vértices. En el vértice sobre el eje $X$, la
+condición se reduce a
+\[
+  c\frac{H}{2s}\leq\frac W2
+  \quad\Longleftrightarrow\quad
+  \tan\varphi\geq\frac HW,
+\]
+que es justamente la hipótesis de este caso. En el vértice sobre el eje $Y$
+se requiere $H\tan\varphi\leq W$, lo cual se cumple porque
+$H\leq W$ y $\tan\varphi\leq1$; el origen también satisface la
+desigualdad. Así, todo el triángulo cumple ambas restricciones. Por tanto,
+\[
+  A_{\cap}
+  =4\cdot\frac12\left(\frac{H}{2s}\right)
+                       \left(\frac{H}{2c}\right)
+  =\boxed{\frac{H^2}{\sin\delta}}.
+\]
+En $\delta=90^\circ$ se obtiene $H^2$, el área del cuadrado de lado igual al
+lado menor; coincide con el resultado esperado cuando los rectángulos están
+girados un cuarto de vuelta. Para $W>H$, en $\delta=\beta$ ambas
+fórmulas coinciden. Si $W=H$, entonces $\beta=90^\circ$ y se usa la forma
+simplificada para cuadrados, que da $L^2$ en ese extremo, igual que la
+segunda fórmula. El área es continua también en este caso límite.
+
+\subsection{Fórmula final y uso}
+
+Para aplicar la solución, primero se calcula
+\begin{align*}
+  W&=\max(w,h), & H&=\min(w,h),\\
+  \delta&=\min(\alpha,180^\circ-\alpha), & \varphi&=\frac{\delta}{2},\\
+  c&=\cos\varphi, & s&=\sin\varphi,\\
+  \beta&=2\arctan(H/W).
+\end{align*}
+Después se usa la fórmula correspondiente:
+\[
+ A_{\cap}=\begin{cases}
+ \displaystyle\frac{2WHc-(W^2+H^2)s}{2c\cos\delta},
+       &0\leq\delta<\beta,\\[1.2em]
+ \displaystyle\frac{H^2}{\sin\delta},
+       &\beta\leq\delta\leq90^\circ.
+ \end{cases}
+\]
+En $\delta=\beta$ los valores coinciden; si $W=H$, se evalúa la primera
+rama usando su simplificación para cuadrados. En una implementación, los
+ángulos deben convertirse a radianes antes de llamar a las funciones
+trigonométricas. El caso $\delta=0$ se puede devolver directamente como
+$wh$; así se maneja directamente el caso de coincidencia exacta.
+
+Esta solución por casos es independiente del recorte de semiplanos explicado
+antes: ambas calculan el área de la misma intersección. El método de recorte es
+más general y se traslada directamente a otros polígonos convexos; las fórmulas
+por casos son más breves para este problema en particular.
+
+\section{Implementación en Python}
+
+El script siguiente implementa el método de recorte por semiplanos descrito en
+las secciones iniciales, no la fórmula cerrada de la sección anterior. Ambos
+métodos calculan la misma intersección; el recorte se conserva por ser un
+procedimiento geométrico generalizable. No requiere bibliotecas externas ni
+una grilla de muestreo: calcula las intersecciones con aritmética de doble
+precisión.
+
+\begin{lstlisting}[style=python]
+import math
+import sys
+
+
+def recortar_semiplano(vertices, coeficiente_x, coeficiente_y, limite):
+    """Conserva la parte del poligono donde ax + by <= limite."""
+    if not vertices:
+        return []
+
+    vertices_nuevos = []
+
+    for indice, extremo in enumerate(vertices):
+        inicio = vertices[indice - 1]
+        valor_inicio = (
+            coeficiente_x * inicio[0]
+            + coeficiente_y * inicio[1]
+            - limite
+        )
+        valor_extremo = (
+            coeficiente_x * extremo[0]
+            + coeficiente_y * extremo[1]
+            - limite
+        )
+        inicio_dentro = valor_inicio <= 0.0
+        extremo_dentro = valor_extremo <= 0.0
+
+        if inicio_dentro and extremo_dentro:
+            vertices_nuevos.append(extremo)
+        elif inicio_dentro and not extremo_dentro:
+            parametro = valor_inicio / (valor_inicio - valor_extremo)
+            punto_cruce = (
+                inicio[0] + parametro * (extremo[0] - inicio[0]),
+                inicio[1] + parametro * (extremo[1] - inicio[1]),
+            )
+            vertices_nuevos.append(punto_cruce)
+        elif not inicio_dentro and extremo_dentro:
+            parametro = valor_inicio / (valor_inicio - valor_extremo)
+            punto_cruce = (
+                inicio[0] + parametro * (extremo[0] - inicio[0]),
+                inicio[1] + parametro * (extremo[1] - inicio[1]),
+            )
+            vertices_nuevos.append(punto_cruce)
+            vertices_nuevos.append(extremo)
+
+    return vertices_nuevos
+
+
+def area_interseccion(ancho, alto, angulo_grados):
+    if angulo_grados in (0, 180):
+        return float(ancho * alto)
+    if angulo_grados == 90:
+        return float(min(ancho, alto) ** 2)
+
+    angulo_radianes = math.radians(angulo_grados)
+    coseno = math.cos(angulo_radianes)
+    seno = math.sin(angulo_radianes)
+
+    vertices = [
+        (-ancho / 2.0, -alto / 2.0),
+        ( ancho / 2.0, -alto / 2.0),
+        ( ancho / 2.0,  alto / 2.0),
+        (-ancho / 2.0,  alto / 2.0),
+    ]
+
+    restricciones = [
+        ( coseno,  seno, ancho / 2.0),
+        (-coseno, -seno, ancho / 2.0),
+        (-seno,  coseno, alto / 2.0),
+        ( seno, -coseno, alto / 2.0),
+    ]
+
+    for coeficiente_x, coeficiente_y, limite in restricciones:
+        vertices = recortar_semiplano(
+            vertices, coeficiente_x, coeficiente_y, limite
+        )
+
+    if len(vertices) < 3:
+        return 0.0
+
+    suma_doblada = 0.0
+    for indice, punto_actual in enumerate(vertices):
+        punto_siguiente = vertices[(indice + 1) % len(vertices)]
+        suma_doblada += (
+            punto_actual[0] * punto_siguiente[1]
+            - punto_actual[1] * punto_siguiente[0]
+        )
+
+    return abs(suma_doblada) / 2.0
+
+
+def main():
+    datos = list(map(int, sys.stdin.buffer.read().split()))
+    ancho, alto, angulo_grados = datos
+    resultado = area_interseccion(ancho, alto, angulo_grados)
+    print(f"{resultado:.10f}")
+
+
+if __name__ == "__main__":
+    main()
+\end{lstlisting}
+
+\end{document}
