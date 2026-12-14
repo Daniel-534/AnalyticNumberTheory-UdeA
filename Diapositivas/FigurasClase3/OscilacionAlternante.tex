@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.78cm,y=1.08cm]
+    \fill[WarmGold!18] (.4,.82) rectangle (9.5,1.18);
+    \fill[LeafGreen!18] (.4,-1.18) rectangle (9.5,-.82);
+    \draw[->,thick,Ink] (0,0) -- (10.1,0) node[right] {$n$};
+    \draw[->,thick,Ink] (0,-1.45) -- (0,1.45) node[above] {$c_n$};
+    \draw[densely dashed,DeepGreen] (.1,1) -- (9.4,1) node[right,black] {$1$};
+    \draw[densely dashed,DeepGreen] (.1,-1) -- (9.4,-1) node[right,black] {$-1$};
+    \draw[thick,UdeAGreen] (1,-1) -- (2,1) -- (3,-1) -- (4,1) -- (5,-1) -- (6,1) -- (7,-1) -- (8,1) -- (9,-1);
+    \foreach \n/\y in {1/-1,2/1,3/-1,4/1,5/-1,6/1,7/-1,8/1,9/-1} {
+        \fill[UdeAGreen] (\n,\y) circle (2.8pt);
+    }
+    \foreach \n in {1,...,9} {
+        \draw (\n,.06) -- (\n,-.06) node[below=2pt] {\scriptsize \n};
+    }
+    \draw[<->,thick,WarmGold!80!black] (9.65,-1) -- (9.65,1) node[midway,right,black,yshift=4pt] {$2$};
+\end{tikzpicture}

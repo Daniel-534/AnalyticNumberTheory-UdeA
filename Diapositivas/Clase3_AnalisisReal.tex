@@ -1,0 +1,436 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\uselanguage{Spanish}
+\languagepath{Spanish}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+
+\definecolor{UdeAGreen}{HTML}{0D6939}
+\definecolor{DeepGreen}{HTML}{064629}
+\definecolor{LeafGreen}{HTML}{83B840}
+\definecolor{PaleGreen}{HTML}{E7F0E7}
+\definecolor{CardGreen}{HTML}{F5F8F3}
+\definecolor{Ink}{HTML}{173629}
+\definecolor{WarmGold}{HTML}{E5C45A}
+
+\usetheme{Boadilla}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{normal text}{fg=Ink,bg=PaleGreen}
+\setbeamercolor{background canvas}{bg=PaleGreen}
+\setbeamercolor{structure}{fg=UdeAGreen}
+\setbeamercolor{frametitle}{fg=white,bg=DeepGreen}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=white!85}
+\setbeamercolor{block title}{fg=white,bg=UdeAGreen}
+\setbeamercolor{block body}{fg=Ink,bg=CardGreen}
+\setbeamercolor{block title example}{fg=DeepGreen,bg=LeafGreen!55}
+\setbeamercolor{block body example}{fg=Ink,bg=CardGreen}
+\setbeamercolor{block title alerted}{fg=white,bg=DeepGreen}
+\setbeamercolor{block body alerted}{fg=Ink,bg=CardGreen}
+\setbeamercolor{author in head/foot}{fg=white,bg=DeepGreen}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=1em,rightskip=1em]{author in head/foot}%
+  \insertshorttitle\hfill Grupo de Estudio · UdeA\hfill\insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}%
+}
+\setbeamertemplate{itemize item}{\color{UdeAGreen}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{LeafGreen}\scriptsize$\blacktriangleright$}
+\setlength{\leftmargini}{1.5em}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+
+\title[Análisis real · Clase 3]{Análisis real}
+\subtitle{Clase 3 · Sucesiones, límites y completitud}
+\author{Daniel Soto Villada}
+\institute{Grupo de Estudio de Teoría Analítica de Números\\Facultad de Ciencias Exactas y Naturales · Universidad de Antioquia}
+\date{26 de noviembre de 2026}
+
+\begin{document}
+
+{\setbeamercolor{background canvas}{bg=DeepGreen}
+\begin{frame}[plain]
+    \input{FigurasClase3/Portada.tex}
+    \vspace{0.65cm}
+    {\color{WarmGold}\bfseries\large GRUPO DE ESTUDIO}\par
+    \vspace{0.35cm}
+    {\color{white}\bfseries\fontsize{29}{34}\selectfont TEORÍA ANALÍTICA\\DE NÚMEROS}\par
+    \vspace{0.50cm}
+    {\color{LeafGreen}\bfseries\large CLASE 3 · ANÁLISIS REAL}\par
+    \vspace{0.18cm}
+    {\color{white}\Large Sucesiones, límites y completitud}\par
+    \vspace{0.80cm}
+    {\color{white}\large Daniel Soto Villada}\par
+    \vspace{0.15cm}
+    {\color{white!80}\small Facultad de Ciencias Exactas y Naturales · Universidad de Antioquia}\par
+    \vfill
+    {\color{LeafGreen}\large 26 de noviembre de 2026\hspace{1em}$\cdot$\hspace{1em}Aula 4-218}\par
+    \vspace{0.45cm}
+\end{frame}}
+
+\section{Sucesiones y convergencia}
+\begin{frame}{De conjuntos a sucesiones}
+    \begin{block}{Una sucesión es una función}
+        Una sucesión real asigna a cada índice natural un número real:
+        \[
+          a:\NN\longrightarrow\RR,\qquad n\longmapsto a_n.
+        \]
+        Escribimos $(a_n)_{n\geq1}$ o, si no hay ambigüedad, simplemente $(a_n)$.
+    \end{block}
+    \begin{exampleblock}{La regla genera una lista ordenada}
+        Si $a_n=\dfrac{n+1}{n}$, entonces
+        \[
+          (a_n)=2,\ \frac32,\ \frac43,\ \frac54,\ \frac65,\ldots
+        \]
+        El índice importa: una sucesión puede repetir valores y aun así ser una función bien definida.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Dos sucesiones convergentes, distintos límites}
+    \begin{columns}[T,onlytextwidth]
+        \column{.48\textwidth}
+        \begin{exampleblock}{Se aproxima a cero}
+            \[
+              a_n=\frac1n\longrightarrow0
+            \]
+            Sus primeros términos son $1,\frac12,\frac13,\ldots$. La distancia al límite es
+            \[
+              |a_n-0|=\frac1n\longrightarrow0.
+            \]
+        \end{exampleblock}
+        \column{.48\textwidth}
+        \begin{exampleblock}{Se aproxima a dos}
+            \[
+              b_n=2+\frac1n\longrightarrow2
+            \]
+            Sus términos son $3,\frac52,\frac73,\ldots$. No se acercan a cero: se acercan a $2$, pues
+            \[
+              |b_n-2|=\frac1n\longrightarrow0.
+            \]
+        \end{exampleblock}
+    \end{columns}
+    \begin{block}{La idea común}
+        Una sucesión converge cuando la distancia entre sus términos y algún número fijo $L$ se hace arbitrariamente pequeña. El límite no tiene que ser $0$.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Una sucesión que oscila no se acerca a un límite}
+    Consideremos $c_n=(-1)^n$. Sus términos alternan:
+    \[
+      -1,\ 1,\ -1,\ 1,\ldots
+    \]
+    \begin{exampleblock}{La oscilación persiste}
+        Por más que avancemos, siguen apareciendo ambos valores. En particular,
+        \[
+          c_{2k}=1,\qquad c_{2k+1}=-1.
+        \]
+        Las subsecuencias pares e impares se mantienen separadas; los términos no se agrupan alrededor de un único número.
+    \end{exampleblock}
+    \begin{alertblock}{Contraste con la convergencia}
+        En $1/n$ y $2+1/n$, la distancia a un número fijo disminuye hasta hacerse tan pequeña como queramos. En $(-1)^n$, la oscilación nunca desaparece.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{La oscilación persiste en la gráfica}
+    \centering
+    \input{FigurasClase3/OscilacionAlternante.tex}
+    \begin{exampleblock}{La separación nunca desaparece}
+        Los términos consecutivos siempre difieren en $2$: $|c_{n+1}-c_n|=2$ para todo $n$.
+    \end{exampleblock}
+\end{frame}
+\begin{frame}{La idea: eventualmente, tan cerca como queramos}
+    \begin{block}{Lectura informal}
+        Decir que $a_n$ se acerca a $L$ significa que, sin importar cuán estrecha sea la tolerancia alrededor de $L$, todos los términos suficientemente posteriores quedan dentro de ella.
+    \end{block}
+    \begin{exampleblock}{Dos detalles importantes}
+        \begin{itemize}
+            \item No exigimos que cada término esté cerca de $L$: los primeros pueden estar lejos.
+            \item La tolerancia se puede hacer arbitrariamente pequeña; «se ve cerca en un dibujo» no basta.
+        \end{itemize}
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Definición de convergencia}
+    \begin{definition}[Límite de una sucesión]
+        La sucesión $(a_n)$ converge a $L\in\RR$ si para todo $\varepsilon>0$ existe un entero $N$ tal que
+        \[
+          n\geq N\quad\Longrightarrow\quad |a_n-L|<\varepsilon.
+        \]
+        Escribimos $a_n\to L$ o $\displaystyle\lim_{n\to\infty}a_n=L$.
+    \end{definition}
+    \begin{alertblock}{El orden de los cuantificadores}
+        Primero se recibe cualquier tolerancia $\varepsilon$; después se elige $N$. Ese mismo $N$ debe servir para todos los $n\geq N$.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Cómo leer una prueba $\varepsilon$--$N$}
+    Para demostrar que $a_n\to L$:
+    \begin{enumerate}
+        \item Sea $\varepsilon>0$ arbitrario.
+        \item Reescriba $|a_n-L|$ y busque una cota que dependa de $n$.
+        \item Elija $N$ de modo que esa cota sea menor que $\varepsilon$.
+        \item Verifique que la elección funciona para todo $n\geq N$.
+    \end{enumerate}
+    \begin{exampleblock}{El objetivo no es adivinar $N$}
+        Se puede explorar primero con cuentas; la demostración debe explicar por qué el $N$ elegido funciona para cada $\varepsilon$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{La banda de tolerancia}
+    \centering
+    \input{FigurasClase3/BandaTolerancia.tex}
+    \begin{block}{Qué expresa el dibujo}
+        Antes de $N$ los términos pueden quedar fuera. Desde $N$ en adelante, todos están entre $L-\varepsilon$ y $L+\varepsilon$.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Ejemplo: demostrar que $1/n\to0$}
+    \begin{block}{Distancia al candidato}
+        Para $a_n=1/n$ y $L=0$,
+        \[
+          |a_n-L|=\frac1n.
+        \]
+    \end{block}
+    \begin{proof}
+        Sea $\varepsilon>0$. Elija un entero $N>1/\varepsilon$. Si $n\geq N$, entonces
+        \[
+          |a_n-0|=\frac1n\leq\frac1N<\varepsilon.
+        \]
+        Por la definición, $\displaystyle\lim_{n\to\infty}\frac1n=0$.
+    \end{proof}
+    \begin{exampleblock}{Idea reutilizable}
+        Cuando aparece $1/n$, basta elegir el índice suficientemente grande en comparación con $1/\varepsilon$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Ejemplo: una fracción que tiende a tres}
+    Afirmamos que
+    \[
+      a_n=\frac{3n+1}{n+2}\longrightarrow 3.
+    \]
+    \begin{proof}
+        Para todo $n\geq1$,
+        \[
+          |a_n-3|=\left|\frac{3n+1-3(n+2)}{n+2}\right|=\frac5{n+2}<\frac5n.
+        \]
+        Dado $\varepsilon>0$, elija $N>5/\varepsilon$. Para $n\geq N$,
+        \[
+          |a_n-3|<\frac5n\leq\frac5N<\varepsilon.
+        \]
+        Por tanto, $a_n\to3$.
+    \end{proof}
+\end{frame}
+
+\begin{frame}{Un límite no depende de los primeros términos}
+    Definamos una sucesión con un primer término enorme:
+    \[
+      a_1=10^6,\qquad a_n=\frac1n\quad(n\geq2).
+    \]
+    \begin{block}{Afirmación}
+        A pesar del primer término, $a_n\to0$.
+    \end{block}
+    \begin{proof}
+        Sea $\varepsilon>0$. Elija $N\geq2$ con $N>1/\varepsilon$. Si $n\geq N$, entonces $a_n=1/n$ y
+        \[
+          |a_n-0|=\frac1n\leq\frac1N<\varepsilon.
+        \]
+        La definición solo controla la cola; los términos anteriores a $N$ no cambian el límite.
+    \end{proof}
+\end{frame}
+
+\begin{frame}{Los límites son únicos}
+    \begin{theorem}[Unicidad del límite]
+        Si una sucesión converge, no puede converger a dos números distintos.
+    \end{theorem}
+    \begin{proof}
+        Supongamos que $a_n\to L$ y $a_n\to M$. Si $L\ne M$, tomemos
+        \[
+          \varepsilon=\frac{|L-M|}{3}>0.
+        \]
+        Para $n$ suficientemente grande, las dos convergencias implican $|a_n-L|<\varepsilon$ y $|a_n-M|<\varepsilon$. Entonces
+        \[
+          |L-M|\leq|L-a_n|+|a_n-M|<2\varepsilon=\frac23|L-M|,
+        \]
+        una contradicción. Luego $L=M$.
+    \end{proof}
+\end{frame}
+
+\begin{frame}{Toda sucesión convergente es acotada}
+    \begin{theorem}
+        Si $a_n\to L$, existe $M>0$ tal que $|a_n|\leq M$ para todo $n$.
+    \end{theorem}
+    \begin{proof}
+        Use $\varepsilon=1$. Existe $N$ tal que $n\geq N$ implica $|a_n-L|<1$. Por desigualdad triangular,
+        \[
+          |a_n|\leq|a_n-L|+|L|<|L|+1\qquad(n\geq N).
+        \]
+        Los primeros $N-1$ términos forman un conjunto finito y también están acotados. Un máximo común acota toda la sucesión.
+    \end{proof}
+    \begin{alertblock}{La recíproca falla}
+        Estar acotada no basta para converger: $(-1)^n$ está entre $-1$ y $1$, pero oscila.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{¿Por qué introducir sucesiones de Cauchy?}
+    \begin{columns}[T,onlytextwidth]
+        \column{.48\textwidth}
+        \begin{block}{Convergencia}
+            Comparamos cada término con un número $L$ que ya conocemos:
+            \[
+              |a_n-L|<\varepsilon.
+            \]
+        \end{block}
+        \column{.48\textwidth}
+        \begin{exampleblock}{Cauchy}
+            Comparamos los términos entre sí, sin mencionar un límite:
+            \[
+              |a_m-a_n|<\varepsilon.
+            \]
+        \end{exampleblock}
+    \end{columns}
+    \vspace{.25cm}
+    
+\end{frame}
+
+\begin{frame}{Definición de sucesión de Cauchy}
+    \begin{definition}[Cauchy]
+        La sucesión $(a_n)$ es de Cauchy si para todo $\varepsilon>0$ existe $N$ tal que
+        \[
+          m,n\geq N\quad\Longrightarrow\quad |a_m-a_n|<\varepsilon.
+        \]
+    \end{definition}
+    \begin{alertblock}{La diferencia clave}
+        En convergencia aparece un candidato fijo $L$. En Cauchy, la condición debe funcionar para cualquier par de índices tardíos.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{La cola de una sucesión de Cauchy}
+    \centering
+    \input{FigurasClase3/ColaCauchy.tex}
+    \begin{block}{Lectura}
+        Desde $N$ en adelante, todas las alturas quedan dentro de un intervalo de longitud $\varepsilon$; por eso dos términos de la cola difieren menos que $\varepsilon$.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Convergencia implica Cauchy}
+    \begin{theorem}
+        Toda sucesión convergente es de Cauchy.
+    \end{theorem}
+    \begin{proof}
+        Supongamos $a_n\to L$. Dado $\varepsilon>0$, elija $N$ de modo que $n\geq N$ implique $|a_n-L|<\varepsilon/2$. Si $m,n\geq N$, entonces
+        \[
+          |a_m-a_n|\leq|a_m-L|+|a_n-L|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon.
+        \]
+        Así, $(a_n)$ es Cauchy.
+    \end{proof}
+\end{frame}
+
+\begin{frame}{Ejemplo: $1/n$ es Cauchy directamente}
+    \begin{proof}
+        Sea $\varepsilon>0$ y elija $N>1/\varepsilon$. Para $m,n\geq N$, supongamos $m\leq n$. Entonces
+        \[
+          \left|\frac1m-\frac1n\right|=\frac1m-\frac1n\leq\frac1m\leq\frac1N<\varepsilon.
+        \]
+        Si $n<m$, se intercambian los papeles. Luego $(1/n)$ es Cauchy.
+    \end{proof}
+    \begin{exampleblock}{Observación}
+        Aquí verificamos la definición comparando dos términos, sin usar su límite. También sabemos por el ejemplo anterior que $1/n\to0$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Acotada, pero no Cauchy}
+    Consideremos $a_n=(-1)^n$. Sus términos siempre pertenecen a $\{-1,1\}$, así que la sucesión está acotada.
+    \begin{proof}
+        Para cualquier $N$, elija $m\geq N$ y tome $n=m+1$. Los índices consecutivos tienen paridad opuesta, por lo que
+        \[
+          |a_m-a_n|=2.
+        \]
+        Con $\varepsilon=1$, la condición de Cauchy falla en toda cola. Por tanto, esta sucesión no es Cauchy ni puede converger.
+    \end{proof}
+    \begin{alertblock}{No confundir}
+        Acotación controla la distancia al origen; Cauchy controla las distancias entre términos tardíos.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{La completitud distingue a $\RR$}
+    \begin{theorem}[Completitud de los reales]
+        Toda sucesión de Cauchy de números reales converge a un número real.
+    \end{theorem}
+    \begin{block}{Qué aporta este teorema}
+        \begin{itemize}
+            \item Ya demostramos que convergencia implica Cauchy.
+            \item En $\RR$ también vale la conversa: «los términos se acercan entre sí» garantiza un límite real.
+            \item Esta propiedad de completitud es esencial en análisis y no se cumple para $\QQ$.
+        \end{itemize}
+    \end{block}
+    \begin{alertblock}{Alcance de hoy}
+        Usaremos este resultado como una propiedad fundamental de $\RR$; una demostración formal requiere desarrollar la completitud de los reales.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Una sucesión racional que busca salir de $\QQ$}
+    Para cada $n\geq1$, sea
+    \[
+      q_n=\frac{\lfloor10^n\sqrt2\rfloor}{10^n}\in\QQ.
+    \]
+    \begin{block}{Es una sucesión de Cauchy}
+        Como $0\leq\sqrt2-q_n<10^{-n}$, si $m,n\geq N$,
+        \[
+          |q_m-q_n|\leq|q_m-\sqrt2|+|q_n-\sqrt2|<2\cdot10^{-N}.
+        \]
+        Al hacer $N$ grande, esta diferencia se hace menor que cualquier $\varepsilon>0$.
+    \end{block}
+    \begin{alertblock}{Pero su límite no está en los racionales}
+        En $\RR$, la sucesión converge a $\sqrt2$, que es irracional. Por unicidad, no puede converger dentro de $\QQ$. Así, $\QQ$ no es completo.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Los racionales se acercan a $\sqrt2$}
+    \small Los primeros truncamientos son $q_1=1.4$, $q_2=1.41$, $q_3=1.414$, $q_4=1.4142$, $\ldots$
+    \centering
+    \input{FigurasClase3/AproximacionSqrtDos.tex}
+    \begin{alertblock}{Qué muestra la gráfica}
+        Cada punto $q_n$ es racional y queda por debajo de $\sqrt2$; la distancia a la recta discontinua se reduce hasta cero.
+    \end{alertblock}
+\end{frame}
+\begin{frame}{Ejercicios}
+    Intente cada punto antes de mirar la siguiente diapositiva.
+    \begin{enumerate}
+        \item Demuestre desde la definición que $\displaystyle\frac{n+1}{2n+3}\to\frac12$.
+        \item Para $\varepsilon=0.01$, encuentre un $N$ que certifique que $2+\dfrac3{n+1}$ está a menos de $\varepsilon$ de $2$ cuando $n\geq N$.
+        \item Demuestre que $\displaystyle\left(\frac{(-1)^n}{n}\right)$ es de Cauchy.
+    \end{enumerate}
+    \vspace{.25cm}
+    \begin{exampleblock}{Sugerencia}
+        En (1), reste $1/2$. En (2), despeje la desigualdad. En (3), use la desigualdad triangular.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Soluciones}
+    \begin{enumerate}
+        \item
+        \[
+          \left|\frac{n+1}{2n+3}-\frac12\right|=\frac1{4n+6}<\frac1{4n}.
+        \]
+        Dado $\varepsilon>0$, basta tomar $N>1/(4\varepsilon)$.
+        \item Se requiere $3/(n+1)<0.01$, es decir, $n+1>300$. Por ejemplo, $N=300$ sirve para todo $n\geq N$.
+        \item Para $m,n\geq N$,
+        \[
+          \left|\frac{(-1)^m}{m}-\frac{(-1)^n}{n}\right|
+          \leq\frac1m+\frac1n\leq\frac2N.
+        \]
+        Elija $N>2/\varepsilon$.
+    \end{enumerate}
+\end{frame}
+
+\end{document}

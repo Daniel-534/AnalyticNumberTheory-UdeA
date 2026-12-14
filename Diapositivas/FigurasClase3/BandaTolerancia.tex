@@ -1,0 +1,12 @@
+    \begin{tikzpicture}[x=.77cm,y=1.15cm]
+        \fill[LeafGreen!22] (0,1.65) rectangle (11,2.35);
+        \draw[->] (0,0) -- (11.6,0) node[right] {$n$};
+        \draw[->] (0,0) -- (0,3.1) node[above] {$a_n$};
+        \draw[dashed,DeepGreen] (0,2) -- (10.9,2) node[right,black] {$L$};
+        \draw[densely dashed,UdeAGreen] (0,2.35) -- (10.9,2.35) node[right,black] {$L+\varepsilon$};
+        \draw[densely dashed,UdeAGreen] (0,1.65) -- (10.9,1.65) node[right,black] {$L-\varepsilon$};
+        \draw[dotted,thick,DeepGreen] (4.5,0) -- (4.5,2.95) node[above] {$N$};
+        \foreach \n/\y in {1/2.8,2/1.4,3/2.7,4/1.55,5/2.28,6/1.82,7/2.18,8/1.9,9/2.1,10/1.95} {
+            \fill[UdeAGreen] (\n,\y) circle (2.4pt);
+        }
+    \end{tikzpicture}

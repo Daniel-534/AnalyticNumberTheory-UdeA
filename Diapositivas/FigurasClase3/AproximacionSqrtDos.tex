@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.95cm,y=.78cm]
+    \draw[->,thick,Ink] (0,.4) -- (0,3.25) node[above] {$q_n$};
+    \draw[->,thick,Ink] (0,.4) -- (7.1,.4) node[right] {$n$};
+    \foreach \y/\valor in {1/1.40,2/1.41,3/1.42} {
+        \draw (-.06,\y) -- (.06,\y) node[left=5pt] {$\valor$};
+    }
+    \foreach \n in {1,...,6} {
+        \draw (\n,.47) -- (\n,.33) node[below=2pt] {\scriptsize \n};
+    }
+    \draw[densely dashed,DeepGreen,thick] (.1,2.42136) -- (6.55,2.42136)
+        node[right,black] {$\sqrt2$};
+    \draw[thick,UdeAGreen] (1,1) -- (2,2) -- (3,2.4) -- (4,2.42) -- (5,2.421) -- (6,2.4213);
+    \foreach \n/\y in {1/1,2/2,3/2.4,4/2.42,5/2.421,6/2.4213} {
+        \fill[UdeAGreen] (\n,\y) circle (2.8pt);
+    }
+    \node[above left,Ink] at (1,1) {\scriptsize $q_1$};
+    \node[above left,Ink] at (2,2) {\scriptsize $q_2$};
+    \node[below left,Ink] at (3,2.4) {\scriptsize $q_3$};
+\end{tikzpicture}
