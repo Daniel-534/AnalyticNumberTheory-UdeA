@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=stealth,x=1.45cm,y=0.70cm]
+    \draw[->,thick,Ink] (0,0)--(4.25,0) node[below right] {$x_1$};
+    \draw[->,thick,Ink] (0,0)--(0,4.25) node[above left] {$x_2$};
+    \foreach \x in {1,3} \draw[Ink!45] (\x,0.06)--(\x,-0.06) node[below=3pt] {\small $\x$};
+    \foreach \y in {1,3} \draw[Ink!45] (0.06,\y)--(-0.06,\y) node[left=3pt] {\small $\y$};
+    \draw[densely dotted,Ink!45] (1,3)--(3,3)--(3,1);
+    \draw[->,very thick,LeafGreen!85!black] (1.18,3)--(2.78,3);
+    \draw[->,very thick,LeafGreen!85!black] (3,1.18)--(3,2.78);
+    \fill[UdeAGreen] (1,3) circle (3pt);
+    \fill[UdeAGreen] (3,1) circle (3pt);
+    \fill[WarmGold] (3,3) circle (4pt);
+    \node[anchor=south west,text=UdeAGreen,font=\normalsize\bfseries] at (1.05,3.12) {$p=(1,3)$};
+    \node[anchor=north,text=UdeAGreen,font=\normalsize\bfseries] at (3,0.82) {$q=(3,1)$};
+    \node[anchor=west,text=DeepGreen,font=\normalsize\bfseries] at (3.12,3.18) {$r=(3,3)$};
+\end{tikzpicture}

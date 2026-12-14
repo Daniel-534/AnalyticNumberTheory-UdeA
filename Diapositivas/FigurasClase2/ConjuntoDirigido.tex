@@ -1,0 +1,8 @@
+\begin{tikzpicture}[>=stealth,node distance=1.8cm,every node/.style={font=\large}]
+    \node[draw=UdeAGreen,fill=CardGreen,circle,minimum size=9mm] (i) {$i$};
+    \node[draw=UdeAGreen,fill=CardGreen,circle,minimum size=9mm,right of=i] (j) {$j$};
+    \node[draw=UdeAGreen,fill=LeafGreen!40,circle,minimum size=10mm,below right=0.85cm and 0.9cm of i] (k) {$k$};
+    \draw[->,thick,LeafGreen!85!black] (i)--(k);
+    \draw[->,thick,LeafGreen!85!black] (j)--(k);
+    \node[text=Ink,font=\small,right=0.2cm of k] {cota superior común};
+\end{tikzpicture}

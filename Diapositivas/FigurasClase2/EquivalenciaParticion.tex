@@ -1,0 +1,15 @@
+\begin{tikzpicture}[every node/.style={align=center}]
+    \node[draw=UdeAGreen,fill=CardGreen,rounded corners,inner sep=9pt,
+          text width=3.2cm,minimum height=1.1cm] (eq) at (0,0)
+        {Relación de\\equivalencia};
+    \node[draw=UdeAGreen,fill=CardGreen,rounded corners,inner sep=9pt,
+          text width=3.2cm,minimum height=1.1cm] (part) at (9,0)
+        {Partición en\\clases};
+    \draw[->,very thick,LeafGreen!80!black]
+        ([yshift=0.25cm]eq.east) -- node[above,font=\small]{formar las clases}
+        ([yshift=0.25cm]part.west);
+    \draw[->,very thick,LeafGreen!80!black]
+        ([yshift=-0.25cm]part.west) --
+        node[below,font=\small]{mismo bloque $\Rightarrow$ equivalente}
+        ([yshift=-0.25cm]eq.east);
+\end{tikzpicture}

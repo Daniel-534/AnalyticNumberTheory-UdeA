@@ -1,0 +1,8 @@
+\begin{tikzpicture}[>=stealth,node distance=3.5cm]
+    \node (C) {$\mathcal{C}$};
+    \node[right of=C] (R) {$\RR$};
+    \node[below of=C,node distance=1.35cm] (Q) {$\mathcal{C}/\!\sim$};
+    \draw[->,thick] (C)--node[above] {$I$}(R);
+    \draw[->,thick] (C)--node[left] {$q$}(Q);
+    \draw[->,thick] (Q)--node[below] {$\overline{I}$}(R);
+\end{tikzpicture}

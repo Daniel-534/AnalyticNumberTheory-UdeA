@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=stealth,every node/.style={align=center}]
+    \path[fill=CardGreen,draw=UdeAGreen!22,rounded corners=9pt]
+        (-5.4,-1.75) rectangle (-1.55,1.95);
+    \path[fill=CardGreen,draw=UdeAGreen!22,rounded corners=9pt]
+        (1.55,-1.75) rectangle (5.4,1.95);
+    \node[text=UdeAGreen,font=\Large\bfseries] at (-3.5,1.58) {$A$};
+    \node[text=UdeAGreen,font=\Large\bfseries] at (3.5,1.58) {$B$};
+    \node[draw=UdeAGreen,fill=white,circle,minimum size=11mm,inner sep=0pt,font=\large] (u) at (-3.5,1.0) {$u$};
+    \node[draw=UdeAGreen,fill=white,circle,minimum size=11mm,inner sep=0pt,font=\large] (v) at (-3.5,0) {$v$};
+    \node[draw=UdeAGreen,fill=white,circle,minimum size=11mm,inner sep=0pt,font=\large] (w) at (-3.5,-1.0) {$w$};
+    \node[draw=UdeAGreen,fill=white,circle,minimum size=11mm,inner sep=0pt,font=\large] (one) at (3.5,.55) {$1$};
+    \node[draw=UdeAGreen,fill=white,circle,minimum size=11mm,inner sep=0pt,font=\large] (two) at (3.5,-.55) {$2$};
+    \draw[->,very thick,LeafGreen!80!black] (u.east)--(one.west);
+    \draw[->,very thick,LeafGreen!80!black] (v.east)--(one.west);
+    \draw[->,very thick,LeafGreen!80!black] (w.east)--(two.west);
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[every node/.style={align=center}]
+    \draw[draw=UdeAGreen!45,rounded corners=9pt,line width=1pt,fill=CardGreen]
+        (-6.1,-1.65) rectangle (6.1,1.65);
+    \node[text=DeepGreen,font=\large\bfseries] at (0,1.28)
+        {$X=\{0,1,2,3,4,5,6,7,8\}$};
+
+    \draw[draw=UdeAGreen,line width=1pt,rounded corners=6pt,fill=UdeAGreen!16]
+        (-5.75,-1.15) rectangle (-1.92,.85);
+    \draw[draw=UdeAGreen,line width=1pt,rounded corners=6pt,fill=LeafGreen!32]
+        (-1.88,-1.15) rectangle (1.88,.85);
+    \draw[draw=UdeAGreen,line width=1pt,rounded corners=6pt,fill=WarmGold!35]
+        (1.92,-1.15) rectangle (5.75,.85);
+
+    \node[text=DeepGreen,font=\bfseries\large] at (-3.84,.42) {Residuo $0$};
+    \node[text=Ink,font=\large] at (-3.84,-.35) {$\{0,3,6\}$};
+    \node[text=DeepGreen,font=\bfseries\large] at (0,.42) {Residuo $1$};
+    \node[text=Ink,font=\large] at (0,-.35) {$\{1,4,7\}$};
+    \node[text=DeepGreen,font=\bfseries\large] at (3.84,.42) {Residuo $2$};
+    \node[text=Ink,font=\large] at (3.84,-.35) {$\{2,5,8\}$};
+\end{tikzpicture}

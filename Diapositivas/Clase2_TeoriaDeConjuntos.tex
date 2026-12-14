@@ -1,0 +1,826 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\uselanguage{Spanish}
+\languagepath{Spanish}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+
+\definecolor{UdeAGreen}{HTML}{0D6939}
+\definecolor{DeepGreen}{HTML}{064629}
+\definecolor{LeafGreen}{HTML}{83B840}
+\definecolor{PaleGreen}{HTML}{E7F0E7}
+\definecolor{CardGreen}{HTML}{F5F8F3}
+\definecolor{Ink}{HTML}{173629}
+\definecolor{WarmGold}{HTML}{E5C45A}
+
+\usetheme{Boadilla}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{normal text}{fg=Ink,bg=PaleGreen}
+\setbeamercolor{background canvas}{bg=PaleGreen}
+\setbeamercolor{structure}{fg=UdeAGreen}
+\setbeamercolor{frametitle}{fg=white,bg=DeepGreen}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=white!85}
+\setbeamercolor{block title}{fg=white,bg=UdeAGreen}
+\setbeamercolor{block body}{fg=Ink,bg=CardGreen}
+\setbeamercolor{block title example}{fg=DeepGreen,bg=LeafGreen!55}
+\setbeamercolor{block body example}{fg=Ink,bg=CardGreen}
+\setbeamercolor{block title alerted}{fg=white,bg=DeepGreen}
+\setbeamercolor{block body alerted}{fg=Ink,bg=CardGreen}
+\setbeamercolor{author in head/foot}{fg=white,bg=DeepGreen}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=1em,rightskip=1em]{author in head/foot}%
+  \insertshorttitle\hfill Grupo de Estudio · UdeA\hfill\insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}%
+}
+\setbeamertemplate{itemize item}{\color{UdeAGreen}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{LeafGreen}\scriptsize$\blacktriangleright$}
+\setlength{\leftmargini}{1.5em}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\Set}[1]{\left\{#1\right\}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+
+\title[Teoría de conjuntos · Clase 2]{Teoría de conjuntos}
+\subtitle{Clase 2 · Relaciones, equivalencias y funciones}
+\author{Daniel Soto Villada}
+\institute{Grupo de Estudio de Teoría Analítica de Números\\Facultad de Ciencias Exactas y Naturales · Universidad de Antioquia}
+\date{10 de diciembre de 2026}
+
+\begin{document}
+
+{\setbeamercolor{background canvas}{bg=DeepGreen}
+\begin{frame}[plain]
+    \input{FigurasClase2/Portada.tex}
+    \vspace{0.65cm}
+    {\color{WarmGold}\bfseries\large GRUPO DE ESTUDIO}\par
+    \vspace{0.35cm}
+    {\color{white}\bfseries\fontsize{29}{34}\selectfont TEORÍA ANALÍTICA\\DE NÚMEROS}\par
+    \vspace{0.55cm}
+    {\color{LeafGreen}\bfseries\large CLASE 2 · TEORÍA DE CONJUNTOS}\par
+    \vspace{0.12cm}
+    {\color{white}\Large Relaciones, equivalencias y funciones}\par
+    \vspace{0.75cm}
+    {\color{white}\large Daniel Soto Villada}\par
+    \vspace{0.15cm}
+    {\color{white!80}\small Facultad de Ciencias Exactas y Naturales · Universidad de Antioquia}\par
+    \vfill
+    {\color{LeafGreen}\large 10 de diciembre de 2026\hspace{1em}$\cdot$\hspace{1em}Aula 4-218}\par
+    \vspace{0.45cm}
+\end{frame}}
+
+
+\section{Relaciones}
+\begin{frame}{Recordatorio: los pares ordenados}
+    \begin{block}{Igualdad de pares ordenados}
+        Por definición,
+        \[
+          (a,b)=(c,d)\quad\Longleftrightarrow\quad a=c\text{ y }b=d.
+        \]
+        En general, el orden importa: $(a,b)\ne(b,a)$ si $a\ne b$.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Producto cartesiano}
+        Si $A=\Set{1,2}$ y $B=\Set{x,y}$, entonces
+        \[
+          A\times B=\Set{(1,x),(1,y),(2,x),(2,y)}.
+        \]
+    \end{exampleblock}
+
+\end{frame}
+
+\begin{frame}{Una relación es un conjunto de pares}
+    \begin{definition}[Relación de $A$ en $B$]
+        Una relación de $A$ en $B$ es cualquier subconjunto $R$ del producto cartesiano $A\times B$:
+        \[
+          R\subseteq A\times B.
+        \]
+        Si $(a,b)\in R$, decimos que $a$ está relacionado con $b$ y a veces escribimos $a\,R\,b$.
+    \end{definition}
+    \pause
+    \begin{exampleblock}{Ejemplo finito}
+        Para $A=\Set{1,2,3}$ y $B=\Set{a,b}$, el conjunto
+        \[
+          R=\Set{(1,a),(2,a),(2,b)}
+        \]
+        es una relación de $A$ en $B$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Una relación vista como flechas}
+    \centering
+    \input{FigurasClase2/RelacionFlechas.tex}
+
+    \pause
+    \vspace{0.25cm}
+    \begin{exampleblock}{Lectura del dibujo}
+        Las flechas representan $R=\{(1,a),(2,a),(2,b)\}$. El elemento $3$ no aparece en ningún par; el elemento $2$ está relacionado con dos elementos de $B$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Dominio e imagen de una relación}
+    \begin{block}{Definiciones}
+        Si $R\subseteq A\times B$, su dominio y su imagen son
+        \begin{align*}
+          \operatorname{dom}(R)&=\Set{a\in A:\exists b\in B,\ (a,b)\in R},\\
+          \operatorname{im}(R)&=\Set{b\in B:\exists a\in A,\ (a,b)\in R}.
+        \end{align*}
+    \end{block}
+    \pause
+    \begin{exampleblock}{Cálculo explícito}
+        Para $R=\Set{(1,a),(2,a),(2,b)}$,
+        \[
+          \operatorname{dom}(R)=\Set{1,2},\qquad \operatorname{im}(R)=\Set{a,b}.
+        \]
+        El elemento $3$ de $A$ no aparece en ningún par de $R$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Relaciones en un mismo conjunto}
+    \begin{definition}[Relación en $X$]
+        Una relación en $X$ es una relación de $X$ en sí mismo, es decir, un subconjunto de $X\times X$.
+    \end{definition}
+    \begin{exampleblock}{Tres ejemplos sobre $\ZZ$}
+        \begin{itemize}
+            \item $a\leq b$: relación de orden usual.
+            \item $a\mid b$: $a$ divide a $b$.
+            \item $a\sim b$ si $a-b$ es par: misma paridad.
+        \end{itemize}
+    \end{exampleblock}
+    \pause
+    \begin{alertblock}{Cada relación tiene su propio comportamiento}
+        La igualdad es simétrica; $\leq$ no lo es. En los enteros positivos, la divisibilidad es reflexiva y transitiva, pero no simétrica.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Cuatro propiedades que describen una relación}
+    Sea $R$ una relación en $X$.
+    \begin{block}{Definiciones}
+        \begin{itemize}[<+->]
+            \item \textbf{Reflexiva:} $xRx$ para todo $x\in X$.
+            \item \textbf{Simétrica:} si $xRy$, entonces $yRx$.
+            \item \textbf{Antisimétrica:} si $xRy$ y $yRx$, entonces $x=y$.
+            \item \textbf{Transitiva:} si $xRy$ y $yRz$, entonces $xRz$.
+        \end{itemize}
+    \end{block}
+    \begin{alertblock}<+->{Cuidado con «antisimétrica»}
+        No significa que nunca puedan ocurrir $xRy$ y $yRx$; significa que, si ocurren ambas, necesariamente $x=y$.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Ejemplos de las cuatro propiedades}
+    \begin{center}
+    \begin{tabular}{l|c|c|c|c}
+        Relación en $\ZZ$ & Reflexiva & Simétrica & Antisimétrica & Transitiva\\\hline
+        $=$ & Sí & Sí & Sí & Sí\\
+        $\leq$ & Sí & No & Sí & Sí\\
+        $<$ & No & No & Sí & Sí\\
+        «tener la misma paridad» & Sí & Sí & No & Sí
+    \end{tabular}
+    \end{center}
+    \pause
+    \vspace{.2cm}
+    \begin{exampleblock}{Verificación rápida}
+        Si $a\leq b$ y $b\leq a$, entonces $a=b$: por eso $\leq$ es antisimétrica. En cambio, $2$ y $4$ tienen la misma paridad, pero son distintos: esa relación no es antisimétrica.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Analicemos una relación finita}
+    En $X=\Set{1,2,3}$, consideremos
+    \[
+      R=\Set{(1,1),(2,2),(3,3),(1,2)}.
+    \]
+    \pause
+    \begin{itemize}[<+->]
+        \item Es \textbf{reflexiva}: contiene $(1,1),(2,2),(3,3)$.
+        \item No es \textbf{simétrica}: contiene $(1,2)$, pero no $(2,1)$.
+        \item Es \textbf{antisimétrica}: no hay dos elementos distintos relacionados en ambos sentidos.
+        \item Es \textbf{transitiva}: las únicas composiciones no triviales con $(1,2)$ usan $(1,1)$ o $(2,2)$, y el par requerido $(1,2)$ ya está en $R$.
+    \end{itemize}
+    \begin{block}<+->{Conclusión}
+        Verificar cada propiedad significa revisar exactamente su cuantificador y su condición.
+    \end{block}
+\end{frame}
+
+\section{Equivalencias y particiones}
+\begin{frame}{Relaciones de equivalencia}
+    \begin{definition}[Relación de equivalencia]
+        Una relación $\sim$ en un conjunto $X$ es de equivalencia si es reflexiva, simétrica y transitiva.
+    \end{definition}
+    \pause
+    \begin{exampleblock}{Ejemplos}
+        \begin{itemize}
+            \item La igualdad en cualquier conjunto.
+            \item Tener la misma paridad en $\ZZ$.
+            \item Ser congruentes módulo un entero positivo $m$.
+            \item En el plano, tener la misma distancia al origen.
+        \end{itemize}
+    \end{exampleblock}
+    \pause
+    \begin{alertblock}{La antisimetría no es requisito}
+        Una equivalencia puede relacionar dos elementos distintos; por ejemplo, $2\sim 4$ cuando «$\sim$» significa tener la misma paridad.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Ejemplo: igualdad es una equivalencia}
+    \begin{theorem}
+        La relación $=$ en un conjunto $X$ es una relación de equivalencia.
+    \end{theorem}
+    \pause
+    \begin{block}{Demostración}
+        \begin{itemize}[<+->]
+            \item Para todo $x\in X$, $x=x$; luego es reflexiva.
+            \item Si $x=y$, entonces $y=x$; luego es simétrica.
+            \item Si $x=y$ y $y=z$, entonces $x=z$; luego es transitiva.
+        \end{itemize}
+        \uncover<+->{Cumple las tres propiedades, así que es una equivalencia.}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Congruencia módulo $m$}
+    \begin{definition}[Congruencia]
+        Fijado un entero $m\geq1$, para $a,b\in\ZZ$ escribimos
+        \[
+          a\equiv b\pmod m\quad\Longleftrightarrow\quad m\mid(a-b).
+        \]
+        Es decir, $a-b=km$ para algún $k\in\ZZ$.
+    \end{definition}
+    \pause
+    \begin{exampleblock}{Ejemplos módulo $5$}
+        \[
+          17\equiv2\pmod5,\qquad 21\equiv1\pmod5,
+        \]
+        porque $17-2=3\cdot5$ y $21-1=4\cdot5$. En cambio, $17\not\equiv3\pmod5$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Teorema: la congruencia es una equivalencia}
+    \begin{theorem}
+        Para cada $m\geq1$, la relación $a\equiv b\pmod m$ es una equivalencia en $\ZZ$.
+    \end{theorem}
+    \pause
+    \begin{block}{Demostración}
+        \begin{itemize}[<+->]
+            \item \textbf{Reflexiva:} $a-a=0=m\cdot0$, así que $a\equiv a\pmod m$.
+            \item \textbf{Simétrica:} si $a-b=km$, entonces $b-a=(-k)m$; por tanto $b\equiv a\pmod m$.
+            \item \textbf{Transitiva:} si $a-b=km$ y $b-c=\ell m$, entonces $a-c=(k+\ell)m$; por tanto $a\equiv c\pmod m$.
+        \end{itemize}
+        \uncover<+->{Se cumplen las tres propiedades.}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Clases de equivalencia}
+    \begin{definition}[Clase de equivalencia]
+        Si $\sim$ es una equivalencia en $X$ y $a\in X$, la clase de $a$ es
+        \[
+          [a]=\Set{x\in X:x\sim a}.
+        \]
+        Es el conjunto de todos los elementos equivalentes a $a$.
+    \end{definition}
+    \pause
+    \begin{exampleblock}{Misma paridad en $\ZZ$}
+        \[
+          [0]=\Set{\ldots,-4,-2,0,2,4,\ldots},\qquad
+          [1]=\Set{\ldots,-3,-1,1,3,5,\ldots}.
+        \]
+        Hay dos clases: los enteros pares y los impares.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Clases módulo $3$}
+    Para la relación de congruencia módulo $3$ en $\ZZ$:
+    \begin{align*}
+        [0]&=\Set{\ldots,-6,-3,0,3,6,\ldots},\\
+        [1]&=\Set{\ldots,-5,-2,1,4,7,\ldots},\\
+        [2]&=\Set{\ldots,-4,-1,2,5,8,\ldots}.
+    \end{align*}
+    \pause
+    \begin{exampleblock}{¿Por qué solo hay tres?}
+        Todo entero deja residuo $0$, $1$ o $2$ al dividirlo por $3$. Dos enteros están en la misma clase exactamente cuando tienen el mismo residuo.
+    \end{exampleblock}
+
+\end{frame}
+
+\begin{frame}{Una partición en tres clases, a simple vista}
+    \centering
+    \input{FigurasClase2/ParticionResiduos.tex}
+
+    \pause
+    \vspace{0.2cm}
+    \begin{block}{Qué muestra}
+        Los tres bloques son no vacíos, no se traslapan y juntos contienen todos los elementos de $X$.
+    \end{block}
+\end{frame}
+
+\begin{frame}{El teorema fundamental: las clases particionan $X$}
+    \begin{theorem}
+        Las clases de equivalencia de una relación $\sim$ en $X$ cubren $X$ y dos clases cualesquiera son iguales o disjuntas.
+    \end{theorem}
+    \pause
+    \begin{block}{Demostración}
+        Por reflexividad, $a\sim a$, así que $a\in[a]$; por tanto las clases cubren $X$.
+        \pause
+        Sean $[a]$ y $[b]$ dos clases con un elemento común $c$. Entonces $c\sim a$ y $c\sim b$. Por simetría y transitividad, $a\sim b$. Si $x\in[a]$, entonces $x\sim a\sim b$, de modo que $x\in[b]$. Así $[a]\subseteq[b]$; análogamente $[b]\subseteq[a]$, y por doble inclusión son iguales.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Particiones de un conjunto}
+    \begin{definition}[Partición]
+        Una partición de $X$ es una familia de subconjuntos no vacíos de $X$ tal que:
+        \begin{enumerate}[<+->]
+            \item su unión es $X$;
+            \item dos bloques distintos son disjuntos.
+        \end{enumerate}
+    \end{definition}
+    \begin{exampleblock}<+->{Partición de un conjunto finito}
+        Para $X=\Set{1,2,3,4,5,6}$,
+        \[
+          \Set{\Set{1,3,5},\Set{2,4,6}}
+        \]
+        es una partición: los bloques son no vacíos, disjuntos y su unión es $X$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{De una partición a una equivalencia}
+    \begin{theorem}
+        Toda partición de $X$ determina una relación de equivalencia: dos elementos son equivalentes si pertenecen al mismo bloque.
+    \end{theorem}
+    \pause
+    \begin{block}{Demostración}
+        Definamos $x\sim y$ cuando existe un bloque $C$ con $x,y\in C$.
+        \begin{itemize}[<+->]
+            \item Cada $x$ pertenece a algún bloque; por ello $x\sim x$.
+            \item Si $x,y$ están en el mismo bloque, también lo están $y,x$; luego $\sim$ es simétrica.
+            \item Si $x,y$ están en un bloque $C$ e $y,z$ en un bloque $D$, ambos contienen a $y$. Como bloques que se intersectan son iguales, $C=D$ y $x\sim z$.
+        \end{itemize}
+        \uncover<+->{La relación es reflexiva, simétrica y transitiva.}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Equivalencias y particiones: dos formas de ver lo mismo}
+    \begin{center}
+        \input{FigurasClase2/EquivalenciaParticion.tex}
+    \end{center}
+    \begin{exampleblock}<+->{Ejemplo}
+        La congruencia módulo $3$ equivale a particionar $\ZZ$ en los tres conjuntos de enteros con residuo $0$, $1$ o $2$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{El conjunto cociente}
+    \begin{definition}[Cociente]
+        Si $\sim$ es una equivalencia en $X$, el conjunto cociente es el conjunto de todas sus clases:
+        \[
+          X/{\sim}=\Set{[x]:x\in X}.
+        \]
+    \end{definition}
+    \pause
+    \begin{exampleblock}{Enteros módulo $3$}
+        \[
+          \ZZ/(3\ZZ)=\Set{[0],[1],[2]}.
+        \]
+        Por ejemplo, $[8]=[2]$ porque $8\equiv2\pmod3$.
+    \end{exampleblock}
+    \pause
+    \begin{alertblock}{Una distinción útil}
+        Los elementos de $\ZZ/(3\ZZ)$ son clases de enteros, no enteros individuales.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Un ejemplo que no es una partición}
+    Sea $X=\Set{1,2,3,4}$ y consideremos
+    \[
+      \mathcal{C}=\Set{\Set{1,2},\Set{2,3},\Set{4}}.
+    \]
+    \pause
+    \begin{itemize}
+        \item La unión de los bloques sí es $X$.
+        \item Pero los bloques $\Set{1,2}$ y $\Set{2,3}$ se intersectan en $2$ y no son iguales.
+    \end{itemize}
+    \pause
+    \begin{alertblock}{Conclusión}
+        $\mathcal{C}$ no es una partición. Un elemento no puede pertenecer a dos bloques distintos de una partición.
+    \end{alertblock}
+\end{frame}
+
+\section{Funciones}
+\begin{frame}{Una función es una relación especial}
+    \begin{definition}[Función]
+        Una función $f:A\to B$ asigna a cada elemento $a\in A$ exactamente un elemento $b\in B$. Se escribe $f(a)=b$.
+    \end{definition}
+    \pause
+    \begin{block}{Condiciones en términos de pares}
+        La relación $F\subseteq A\times B$ representa una función si:
+        \begin{enumerate}[<+->]
+            \item para cada $a\in A$ existe un $b\in B$ con $(a,b)\in F$;
+            \item ese $b$ es único.
+        \end{enumerate}
+    \end{block}
+    \begin{exampleblock}<+->{Ejemplo}
+        $f:\Set{1,2,3}\to\Set{a,b}$ dada por $f(1)=a$, $f(2)=a$, $f(3)=b$ es una función.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{¿Cuál de estas relaciones es una función?}
+    Tomemos $A=\Set{1,2}$ y $B=\Set{a,b}$.
+    \begin{itemize}[<+->]
+        \item $F_1=\Set{(1,a),(2,b)}$: \textbf{sí} es función; cada elemento de $A$ tiene exactamente una imagen.
+        \item $F_2=\Set{(1,a)}$: \textbf{no} es función de $A$ en $B$; el elemento $2$ no tiene imagen.
+        \item $F_3=\Set{(1,a),(1,b),(2,a)}$: \textbf{no} es función; $1$ tiene dos imágenes.
+    \end{itemize}
+    \begin{alertblock}<+->{Atención}
+        No se exige que elementos distintos tengan imágenes distintas ni que cada elemento de $B$ sea imagen.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Dominio, codominio e imagen}
+    \begin{block}{Terminología}
+        Para una función $f:A\to B$:
+        \begin{itemize}[<+->]
+            \item $A$ es el \textbf{dominio};
+            \item $B$ es el \textbf{codominio};
+            \item $f(A)=\Set{f(a):a\in A}\subseteq B$ es la \textbf{imagen}.
+        \end{itemize}
+    \end{block}
+    \begin{exampleblock}<+->{Ejemplo finito}
+        Sea $f:\Set{-2,-1,0,1,2}\to\Set{0,1,4,9}$, $f(x)=x^2$. Entonces
+        \[
+          A=\Set{-2,-1,0,1,2},\quad B=\Set{0,1,4,9},\quad f(A)=\Set{0,1,4}.
+        \]
+        El $9$ está en el codominio, pero no en la imagen.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Inyectividad, sobreyectividad y biyectividad}
+    Sea $f:A\to B$.
+    \begin{block}{Definiciones}
+        \begin{itemize}[<+->]
+            \item \textbf{Inyectiva:} $f(x)=f(y)\Rightarrow x=y$ para $x,y\in A$.
+            \item \textbf{Sobreyectiva:} para todo $b\in B$ existe $a\in A$ tal que $f(a)=b$.
+            \item \textbf{Biyectiva:} es inyectiva y sobreyectiva.
+        \end{itemize}
+    \end{block}
+    \begin{exampleblock}<+->{Lectura intuitiva}
+        Inyectiva: no hay dos entradas distintas con la misma salida. Sobreyectiva: no queda ningún elemento del codominio sin alcanzar.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Mapa 1: inyectiva, no sobreyectiva}
+    \centering
+    \input{FigurasClase2/MapaInyectiva.tex}
+    \pause
+    \begin{exampleblock}{Qué muestra}
+        No hay dos elementos distintos de $A$ con la misma imagen, pero $3\in B$ no es imagen de ningún elemento.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Mapa 2: sobreyectiva, no inyectiva}
+    \centering
+    \input{FigurasClase2/MapaSobreyectiva.tex}
+    \pause
+    \begin{exampleblock}{Qué muestra}
+        Cada elemento de $B$ recibe al menos una flecha, pero $u$ y $v$ tienen la misma imagen.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Mapa 3: biyectiva}
+    \centering
+    \input{FigurasClase2/MapaBiyectiva.tex}
+    \pause
+    \begin{exampleblock}{Qué muestra}
+        Cada elemento de $B$ recibe exactamente una flecha: la función es inyectiva y sobreyectiva.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Ejemplos: cada propiedad por separado}
+    \begin{itemize}[<+->]
+        \item $f:\ZZ\to\ZZ$, $f(n)=2n$: es inyectiva, pues $2m=2n$ implica $m=n$; no es sobreyectiva, pues ningún entero impar es imagen.
+        \item $g:\RR\to[0,\infty)$, $g(x)=x^2$: es sobreyectiva, pues $y=(\sqrt y)^2$ para todo $y\geq0$; no es inyectiva, ya que $g(1)=g(-1)$.
+        \item $h:\ZZ\to\ZZ$, $h(n)=n+1$: es biyectiva; para todo $k\in\ZZ$, $h(k-1)=k$, y $h(m)=h(n)$ implica $m=n$.
+    \end{itemize}
+    \begin{block}<+->{Moraleja}
+        La inyectividad depende de las entradas; la sobreyectividad también depende del codominio elegido.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Composición de funciones}
+    \begin{definition}[Composición]
+        Si $f:A\to B$ y $g:B\to C$, su composición es la función
+        \[
+          g\circ f:A\to C,\qquad (g\circ f)(x)=g(f(x)).
+        \]
+    \end{definition}
+    \pause
+    \begin{exampleblock}{Cálculo y orden}
+        Sean $f(x)=2x+1$ y $g(x)=x^2$, ambas de $\RR$ en $\RR$. Entonces
+        \[
+          (g\circ f)(2)=g(5)=25,\qquad (f\circ g)(2)=f(4)=9.
+        \]
+        En general, $g\circ f$ no es lo mismo que $f\circ g$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Funciones inversas y biyecciones}
+    \small
+    \begin{theorem}
+        Una función $f:A\to B$ es biyectiva si y solo si existe $g:B\to A$ tal que
+        \[
+          g\circ f=\operatorname{id}_A,\qquad f\circ g=\operatorname{id}_B.
+        \]
+        En ese caso, $g$ se denota $f^{-1}$.
+    \end{theorem}
+    \pause
+    \begin{block}{Por qué se necesita la biyectividad}
+        Para definir $f^{-1}(b)$, cada $b\in B$ debe ser imagen de algún elemento (sobreyectividad); y ese elemento debe ser único (inyectividad). Así, $f^{-1}(b)$ queda bien definido.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Ejemplo}
+        Si $f:\RR\to\RR$, $f(x)=3x-2$, entonces es biyectiva y
+        \[
+          f^{-1}(y)=\frac{y+2}{3},\qquad f^{-1}(f(x))=x,\qquad f(f^{-1}(y))=y.
+        \]
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Ejemplo: integrar es una función}
+    \small
+    Sea $\mathcal{C}=C([0,1],\RR)$ el conjunto de funciones reales continuas en $[0,1]$. Definimos
+    \[
+      I:\mathcal{C}\to\RR,\qquad f\longmapsto I(f)=\int_0^1 f(x)\,dx.
+    \]
+    \pause
+    \begin{block}{Por qué es una función bien definida}
+        Toda función continua en el intervalo cerrado $[0,1]$ es integrable. Así, cada $f\in\mathcal{C}$ determina un único número real $I(f)$.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Cómo leer la asignación}
+        La entrada es una función continua; la salida es un número real: su integral en $[0,1]$ (área algebraica).
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Cálculos básicos de la integral}
+    \small
+    Evaluamos cada integral usando una primitiva y los extremos del intervalo:
+    \begin{align*}
+        I(x^2)
+          &=\int_0^1x^2\,dx
+            =\left[\frac{x^3}{3}\right]_0^1
+            =\frac13-0=\frac13,\\[2pt]
+        I(1)
+          &=\int_0^1 1\,dx
+            =[x]_0^1=1-0=1,\\[2pt]
+        I\!\left(x-\frac12\right)
+          &=\int_0^1\left(x-\frac12\right)dx
+            =\left[\frac{x^2}{2}-\frac{x}{2}\right]_0^1\\
+            &=\left(\frac12-\frac12\right)-0=0.
+    \end{align*}
+    \pause
+    \begin{exampleblock}{Lectura del último cálculo}
+        Las áreas por encima y por debajo del eje se cancelan; por eso la integral puede ser cero aunque la función no lo sea.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Demostración: la integral es lineal}
+    \small
+    Sean $f,g\in\mathcal{C}$ y $a,b\in\RR$. Aplicamos la linealidad de la integral definida:
+    \begin{block}{Prueba}
+        \begin{align*}
+            I(af+bg)
+              &=\int_0^1\bigl(af(x)+bg(x)\bigr)\,dx\\
+              &=a\int_0^1f(x)\,dx+b\int_0^1g(x)\,dx\\
+              &=aI(f)+bI(g).
+        \end{align*}
+        Por tanto, $I$ es una aplicación lineal.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Comprobación con un cálculo}
+        \[
+          I(2x^2-3)=2I(x^2)-3I(1)
+          =2\left(\frac13\right)-3(1)=-\frac73.
+        \]
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Demostración: la integral es sobreyectiva}
+    \small
+    Para probar sobreyectividad, tomamos un elemento arbitrario del codominio y buscamos una preimagen.
+    \begin{block}{Prueba}
+        Sea $r\in\RR$. Consideremos la función constante $c_r\in\mathcal{C}$ definida por $c_r(x)=r$. Entonces
+        \[
+          I(c_r)=\int_0^1r\,dx=[rx]_0^1=r\cdot1-r\cdot0=r.
+        \]
+        Así, para todo $r\in\RR$ existe $c_r\in\mathcal{C}$ tal que $I(c_r)=r$. Luego $I$ es sobreyectiva.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Estrategia que se puede reutilizar}
+        Empiece con un valor arbitrario del codominio y construya explícitamente un elemento del dominio que lo tenga como imagen.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Contraejemplo: la integral no es inyectiva}
+    \small
+    Para refutar que $I$ sea inyectiva, basta encontrar dos funciones distintas con la misma integral.
+    \begin{block}{Dos entradas distintas}
+        Tomemos $f(x)=x^2$ y $g(x)=\frac13$. Son distintas porque $f(0)=0$, mientras que $g(0)=\frac13$.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Pero tienen la misma salida}
+        \[
+          I(f)=\int_0^1x^2\,dx=\frac13,
+          \qquad
+          I(g)=\int_0^1\frac13\,dx=\frac13.
+        \]
+        Por tanto, $f\ne g$ pero $I(f)=I(g)$; esto prueba que $I$ no es inyectiva.
+    \end{exampleblock}
+    \pause
+    \centering\small Un solo par de entradas distintas con igual imagen basta para refutar inyectividad.
+\end{frame}
+
+\begin{frame}{Definimos una relación por la integral}
+    \small
+    En $\mathcal{C}=C([0,1],\RR)$, definimos
+    \[
+      f\sim g\quad\Longleftrightarrow\quad I(f)=I(g).
+    \]
+    \pause
+    Para probar que es una equivalencia, verificamos reflexividad, simetría y transitividad.
+    \begin{block}{Reflexividad y simetría}
+        \begin{itemize}[<+->]
+            \item Para cualquier $f\in\mathcal{C}$, $I(f)=I(f)$; por definición, $f\sim f$. La relación es reflexiva.
+            \item Si $f\sim g$, entonces $I(f)=I(g)$. Por simetría de la igualdad, $I(g)=I(f)$, así que $g\sim f$. La relación es simétrica.
+        \end{itemize}
+    \end{block}
+    \begin{exampleblock}<+->{La definición es concreta}
+        $f\sim g$ significa que las dos funciones pueden ser distintas, pero sus integrales en $[0,1]$ coinciden.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Transitividad y clases de equivalencia}
+    \small
+    \begin{block}{Prueba de transitividad}
+        Supongamos $f\sim g$ y $g\sim h$. Por definición,
+        \[
+          I(f)=I(g)\quad\text{y}\quad I(g)=I(h).
+        \]
+        Por transitividad de la igualdad, $I(f)=I(h)$; por tanto, $f\sim h$.
+    \end{block}
+    \pause
+    Como ya probamos reflexividad y simetría, $\sim$ es una relación de equivalencia.
+    \pause
+    \begin{exampleblock}{Una clase concreta}
+        \[
+          [x^2]=\Set{g\in\mathcal{C}:I(g)=\frac13}.
+        \]
+        La clase contiene $x^2$ y la función constante $c_{1/3}$. Son funciones distintas, pero $I(x^2)=I(c_{1/3})=\frac13$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{La integral induce una función en el cociente}
+    \small
+    Sea $q:\mathcal{C}\to\mathcal{C}/\!\sim$ la proyección $q(f)=[f]$. Queremos definir
+    \[
+      \overline{I}:\mathcal{C}/\!\sim\to\RR,
+      \qquad \overline{I}([f])=I(f).
+    \]
+    \begin{block}{Por qué está bien definida}
+        Una clase puede representarse de muchas maneras. Si $[f]=[g]$, entonces $f\sim g$, es decir, $I(f)=I(g)$. Por eso la regla asigna el mismo real sin importar qué representante elijamos.
+    \end{block}
+    \pause
+    \begin{center}
+        \input{FigurasClase2/DiagramaIntegral.tex}
+    \end{center}
+    \pause
+    \centering\small Además, $(\overline{I}\circ q)(f)=\overline{I}([f])=I(f)$; el diagrama conmuta.
+\end{frame}
+
+\begin{frame}{La función inducida es biyectiva}
+    \small
+    \begin{block}{Inyectividad}
+        Si $\overline{I}([f])=\overline{I}([g])$, entonces $I(f)=I(g)$. Por definición, $f\sim g$ y, por tanto, $[f]=[g]$.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Sobreyectividad}
+        Sea $r\in\RR$. La función constante $c_r(x)=r$ satisface $I(c_r)=r$, así que
+        \[
+          \overline{I}([c_r])=I(c_r)=r.
+        \]
+        Todo real es imagen.
+    \end{exampleblock}
+    \pause
+    Como $\overline{I}$ es inyectiva y sobreyectiva, es biyectiva: cada clase de funciones con la misma integral corresponde a un único real.
+\end{frame}
+
+
+\begin{frame}{Aplicación integral: una densidad de probabilidad}
+    \small
+    Sea $X$ una variable aleatoria continua en $[0,1]$ con densidad $p(x)=2x$ para $0\leq x\leq1$.
+    \pause
+    \begin{block}{Comprobemos que es una densidad}
+        La función es no negativa y su integral total es uno:
+        \[
+          p(x)\geq0,\qquad
+          \int_0^1p(x)\,dx=\int_0^1 2x\,dx=1.
+        \]
+        Por tanto, las probabilidades de intervalos se calculan integrando $p$.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Probabilidad en un intervalo}
+        Para $0\leq a\leq b\leq1$,
+        \[
+          \Pr(a\leq X\leq b)=\int_a^b2x\,dx=b^2-a^2.
+        \]
+        En particular, $\Pr(X\leq1/2)=1/4$: la mitad izquierda del intervalo contiene solo una cuarta parte de la probabilidad.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Acumulada, mediana y media}
+    \small
+    La función de distribución acumulada mide la probabilidad de quedar a la izquierda de $t$:
+    \[
+      F(t)=\Pr(X\leq t)=\int_0^t2x\,dx=t^2,
+      \qquad 0\leq t\leq1.
+    \]
+    \pause
+    \begin{columns}[T,onlytextwidth]
+        \column{.49\textwidth}
+        \begin{exampleblock}{Mediana}
+            La mediana $m$ satisface $F(m)=1/2$. Así,
+            \[
+              m^2=\frac12,\qquad m=\frac1{\sqrt2}.
+            \]
+        \end{exampleblock}
+        \column{.49\textwidth}
+        \begin{block}{Valor esperado}
+            \[
+              \mathbb{E}[X]=\int_0^1x\,p(x)\,dx
+              =\int_0^1 2x^2\,dx=\frac23.
+            \]
+            La densidad crece hacia $1$, por eso la media queda por encima de $1/2$.
+        \end{block}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Preórdenes y conjuntos dirigidos}
+    \small
+    \begin{block}{Preorden}
+        Una relación $\preceq$ en un conjunto $I$ es un preorden si es reflexiva y transitiva; no tiene que ser antisimétrica.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Preorden dirigido}
+        Si $I$ no es vacío y para cualesquiera $i,j\in I$ existe $k\in I$ tal que $i\preceq k$ y $j\preceq k$, decimos que $I$ es dirigido. Por ejemplo, $(\NN,\leq)$ es dirigido: basta tomar el mayor de dos números.
+    \end{exampleblock}
+    \centering
+    \input{FigurasClase2/ConjuntoDirigido.tex}
+    \pause
+    \par\vspace{0.05cm}
+    \centering\small Esta condición permite que dos índices avancen hacia uno común.
+\end{frame}
+
+\begin{frame}{Un orden parcial natural en $\mathbb{R}^2$}
+    \small
+    Definimos el orden coordenado por
+    \[
+      (x_1,x_2)\preceq(y_1,y_2)\quad\Longleftrightarrow\quad x_1\leq y_1\text{ y }x_2\leq y_2.
+    \]
+    \pause
+    \centering
+    \input{FigurasClase2/OrdenCoordenadoR2.tex}
+    \pause
+    \begin{exampleblock}{Dos elementos incomparables, una cota común}
+        Ni $p\preceq q$ ni $q\preceq p$, pero ambos están por debajo de $r=(3,3)$. En general, $(\max\{a,c\},\max\{b,d\})$ es cota superior de $(a,b)$ y $(c,d)$; por tanto, $\mathbb{R}^2$ es dirigido.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Ejercicios}
+    \begin{enumerate}[<+->]
+        \item Demuestre en $\ZZ$ que la relación $a\sim b$ si y solo si $a-b$ es múltiplo de $4$ es una equivalencia.
+        \item Escriba sus cuatro clases de equivalencia y determine dónde quedan $-3$, $1$ y $10$.
+        \item Sea $f:\ZZ\to\ZZ$, $f(n)=3n-2$. Determine si es inyectiva y si es sobreyectiva.
+        \item Para $u(x)=x+2$ y $v(x)=x^2$, calcule $(v\circ u)(3)$ y $(u\circ v)(3)$.
+    \end{enumerate}
+    \vfill
+\end{frame}
+
+\begin{frame}{Soluciones}
+    \small
+    \begin{enumerate}[<+->]
+        \item Si $a-b=4k$, entonces $a-a=0$, $b-a=-4k$ y, si además $b-c=4\ell$, $a-c=4(k+\ell)$. La relación es reflexiva, simétrica y transitiva.
+        \item Las clases son $[r]=\Set{4k+r:k\in\ZZ}$ para $r=0,1,2,3$. Como $-3=4(-1)+1$, $-3,1\in[1]$; como $10=4(2)+2$, $10\in[2]$.
+        \item Es inyectiva: $3m-2=3n-2$ implica $m=n$. No es sobreyectiva, pues todos sus valores son congruentes con $1$ módulo $3$; por ejemplo, $0$ no tiene preimagen.
+        \item $(v\circ u)(3)=v(5)=25$ y $(u\circ v)(3)=u(9)=11$.
+    \end{enumerate}
+\end{frame}
+
+
+\end{document}
