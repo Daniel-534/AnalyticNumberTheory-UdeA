@@ -1,0 +1,9 @@
+    \begin{tikzpicture}[x=.82cm,y=2.45cm]
+        \draw[->] (0,0) -- (8,0) node[right] {$N$};
+        \draw[->] (0,0) -- (0,1.25) node[above] {$S_N$};
+        \draw[dashed,DeepGreen] (0,1) -- (7.5,1) node[right,black] {$1$};
+        \foreach \n/\s in {1/.5,2/.75,3/.875,4/.9375,5/.96875,6/.9844,7/.9922} {
+            \draw[gray!65] (\n,0) -- (\n,\s);
+            \fill[UdeAGreen] (\n,\s) circle (2.6pt);
+        }
+    \end{tikzpicture}

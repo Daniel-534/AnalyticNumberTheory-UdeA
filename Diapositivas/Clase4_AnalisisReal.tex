@@ -1,0 +1,517 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\uselanguage{Spanish}
+\languagepath{Spanish}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+
+\definecolor{UdeAGreen}{HTML}{0D6939}
+\definecolor{DeepGreen}{HTML}{064629}
+\definecolor{LeafGreen}{HTML}{83B840}
+\definecolor{PaleGreen}{HTML}{E7F0E7}
+\definecolor{CardGreen}{HTML}{F5F8F3}
+\definecolor{Ink}{HTML}{173629}
+\definecolor{WarmGold}{HTML}{E5C45A}
+
+\usetheme{Boadilla}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{normal text}{fg=Ink,bg=PaleGreen}
+\setbeamercolor{background canvas}{bg=PaleGreen}
+\setbeamercolor{structure}{fg=UdeAGreen}
+\setbeamercolor{frametitle}{fg=white,bg=DeepGreen}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=white!85}
+\setbeamercolor{block title}{fg=white,bg=UdeAGreen}
+\setbeamercolor{block body}{fg=Ink,bg=CardGreen}
+\setbeamercolor{block title example}{fg=DeepGreen,bg=LeafGreen!55}
+\setbeamercolor{block body example}{fg=Ink,bg=CardGreen}
+\setbeamercolor{block title alerted}{fg=white,bg=DeepGreen}
+\setbeamercolor{block body alerted}{fg=Ink,bg=CardGreen}
+\setbeamercolor{author in head/foot}{fg=white,bg=DeepGreen}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=1em,rightskip=1em]{author in head/foot}%
+  \insertshorttitle\hfill Grupo de Estudio · UdeA\hfill\insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}%
+}
+\setbeamertemplate{itemize item}{\color{UdeAGreen}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{LeafGreen}\scriptsize$\blacktriangleright$}
+\setlength{\leftmargini}{1.5em}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+
+\newcommand{\Set}[1]{\left\{#1\right\}}
+
+\title[Análisis real · Clase 4]{Análisis real}
+\subtitle{Clase 4 · Oscilación, límites superior e inferior, y series}
+\author{Daniel Soto Villada}
+\institute{Grupo de Estudio de Teoría Analítica de Números\\Facultad de Ciencias Exactas y Naturales · Universidad de Antioquia}
+\date{3 de diciembre de 2026}
+
+\begin{document}
+
+{\setbeamercolor{background canvas}{bg=DeepGreen}
+\begin{frame}[plain]
+    \input{FigurasClase4/Portada.tex}
+    \vspace{0.65cm}
+    {\color{WarmGold}\bfseries\large GRUPO DE ESTUDIO}\par
+    \vspace{0.35cm}
+    {\color{white}\bfseries\fontsize{29}{34}\selectfont TEORÍA ANALÍTICA\\DE NÚMEROS}\par
+    \vspace{0.50cm}
+    {\color{LeafGreen}\bfseries\large CLASE 4 · ANÁLISIS REAL}\par
+    \vspace{0.18cm}
+    {\color{white}\Large Oscilación, límites y series}\par
+    \vspace{0.80cm}
+    {\color{white}\large Daniel Soto Villada}\par
+    \vspace{0.15cm}
+    {\color{white!80}\small Facultad de Ciencias Exactas y Naturales · Universidad de Antioquia}\par
+    \vfill
+    {\color{LeafGreen}\large 3 de diciembre de 2026\hspace{1em}$\cdot$\hspace{1em}Aula 4-218}\par
+    \vspace{0.45cm}
+\end{frame}}
+
+\section{Límites superior e inferior}
+\begin{frame}{Cuando una sucesión no converge}
+    \begin{block}{La pregunta}
+        Si una sucesión es acotada pero oscila, un único límite no describe su comportamiento. Podemos preguntar qué cotas extremas persisten cuando ignoramos cada vez más términos iniciales.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Una imagen para pensar}
+        Imagine que cortamos la lista después del término $N$. ¿Cuál es el mayor valor que todavía puede aparecer? ¿Y cuál es el menor? Repetimos la pregunta para cada nueva cola.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Extremos de las colas}
+    Para una sucesión acotada $(a_n)$ definimos, para cada $N$,
+    \[
+      U_N=\sup\Set{a_n:n\geq N},\qquad
+      L_N=\inf\Set{a_n:n\geq N}.
+    \]
+    \pause
+    \begin{columns}[T,onlytextwidth]
+        \column{.48\textwidth}
+        \begin{block}{Extremo superior de la cola}
+            Al retirar términos, el supremo no puede aumentar:
+            \[
+              U_{N+1}\leq U_N.
+            \]
+            $(U_N)$ es decreciente.
+        \end{block}
+        \column{.48\textwidth}
+        \begin{exampleblock}{Extremo inferior de la cola}
+            Al retirar términos, el ínfimo no puede disminuir:
+            \[
+              L_{N+1}\geq L_N.
+            \]
+            $(L_N)$ es creciente.
+        \end{exampleblock}
+    \end{columns}
+    \pause
+    \vspace{.12cm}
+    Como la sucesión original es acotada, ambas sucesiones de extremos también lo son.
+\end{frame}
+
+\begin{frame}{Definición de $\limsup$ y $\liminf$}
+    \begin{definition}[Límite superior e inferior]
+        Para una sucesión real acotada, definimos
+        \[
+          \limsup_{n\to\infty}a_n
+          =\inf_{N\geq1}\sup_{n\geq N}a_n
+          =\inf_{N\geq1}U_N,
+        \]
+        \[
+          \liminf_{n\to\infty}a_n
+          =\sup_{N\geq1}\inf_{n\geq N}a_n
+          =\sup_{N\geq1}L_N.
+        \]
+    \end{definition}
+    \pause
+    \begin{exampleblock}{Lectura intuitiva}
+        $\limsup$ resume el techo que persiste en las colas; $\liminf$ resume el piso que persiste. No tienen que ser valores que la sucesión alcance.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Un dibujo de las colas}
+    \centering
+    \input{FigurasClase4/ExtremosColas.tex}
+    \pause
+    \begin{block}{Qué se observa}
+        Los términos siguen subiendo y bajando, pero las cotas extremas de las colas se aproximan a $1$ y $-1$. En este ejemplo, los niveles corresponden a $\limsup$ y $\liminf$.
+    \end{block}
+\end{frame}
+
+\begin{frame}{El límite inferior nunca supera al superior}
+    \begin{theorem}
+        Para toda sucesión real acotada,
+        \[
+          \liminf_{n\to\infty}a_n\leq\limsup_{n\to\infty}a_n.
+        \]
+    \end{theorem}
+    \pause
+    \begin{proof}
+        Fijemos dos índices $M$ y $N$. Las colas a partir de $M$ y $N$ comparten todos los términos con índice $k\geq\max\{M,N\}$. Para uno de esos términos,
+        \[
+          L_M=\inf_{n\geq M}a_n\leq a_k\leq\sup_{n\geq N}a_n=U_N.
+        \]
+        Así, $L_M\leq U_N$ para todo $M,N$. Tomar el supremo en $M$ y luego el ínfimo en $N$ da la desigualdad.
+    \end{proof}
+\end{frame}
+
+\begin{frame}{Una caracterización de la convergencia}
+    \begin{theorem}
+        Una sucesión real acotada converge si y solo si
+        \[
+          \liminf_{n\to\infty}a_n=\limsup_{n\to\infty}a_n.
+        \]
+        Si son iguales, su valor común es el límite.
+    \end{theorem}
+    \pause
+    \begin{block}{Por qué tiene sentido}
+        \begin{itemize}[<+->]
+            \item Si la sucesión converge a $L$, las colas acaban metidas entre $L-\varepsilon$ y $L+\varepsilon$; techo y piso se acercan a $L$.
+            \item Si los extremos persistentes coinciden en $L$, las colas quedan finalmente entre $L-\varepsilon$ y $L+\varepsilon$; eso es precisamente converger a $L$.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Demostración: convergencia implica igualdad}
+    Supongamos que $a_n\to L$ y sea $\varepsilon>0$. Existe $N_0$ tal que
+    \[
+      n\geq N_0\quad\Longrightarrow\quad L-\varepsilon<a_n<L+\varepsilon.
+    \]
+    \pause
+    \begin{proof}
+        Para todo $N\geq N_0$, la cola está dentro de ese intervalo. Por ello,
+        \[
+          L-\varepsilon\leq L_N\leq U_N\leq L+\varepsilon.
+        \]
+        \pause
+        Al tomar el supremo de $L_N$ y el ínfimo de $U_N$, obtenemos
+        \[
+          L-\varepsilon\leq\liminf a_n\leq\limsup a_n\leq L+\varepsilon.
+        \]
+        Esto vale para todo $\varepsilon>0$, de modo que ambos límites son $L$.
+    \end{proof}
+\end{frame}
+
+\begin{frame}{Demostración: igualdad implica convergencia}
+    Supongamos que $\liminf a_n=\limsup a_n=L$ y fijemos $\varepsilon>0$.
+    \pause
+    \begin{proof}
+        Como $\inf_N U_N=L$, existe $N_1$ tal que $U_{N_1}<L+\varepsilon$. Como $\sup_N L_N=L$, existe $N_2$ tal que $L_{N_2}>L-\varepsilon$. Si $n\geq N=\max\{N_1,N_2\}$, entonces
+        \[
+          L-\varepsilon<L_{N_2}\leq a_n\leq U_{N_1}<L+\varepsilon.
+        \]
+        \pause
+        Por tanto $|a_n-L|<\varepsilon$ para todo $n\geq N$, y la definición da $a_n\to L$.
+    \end{proof}
+    \begin{exampleblock}{La idea clave}
+        El mismo índice $N$ debe controlar simultáneamente el techo y el piso de toda la cola.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Ejemplo: dos niveles de oscilación}
+    Consideremos
+    \[
+      a_n=(-1)^n+\frac1n.
+    \]
+    \pause
+    \begin{columns}[T,onlytextwidth]
+        \column{.49\textwidth}
+        \begin{block}{Índices pares}
+            Si $n$ es par,
+            \[
+              a_n=1+\frac1n\longrightarrow1.
+            \]
+            En cada cola, el mayor término par es el primero que aparece.
+        \end{block}
+        \column{.49\textwidth}
+        \begin{exampleblock}{Índices impares}
+            Si $n$ es impar,
+            \[
+              a_n=-1+\frac1n\longrightarrow-1.
+            \]
+            Hay términos impares arbitrariamente cerca de $-1$.
+        \end{exampleblock}
+    \end{columns}
+    \pause
+    \centering\small Las dos familias permanecen en cualquier cola: la sucesión no puede tener un único límite.
+\end{frame}
+
+\begin{frame}{Cálculo de $\limsup$ y $\liminf$ del ejemplo}
+    Sea $e_N$ el menor entero par con $e_N\geq N$. Para cada cola,
+    \[
+      \sup_{n\geq N}a_n=1+\frac1{e_N},
+      \qquad
+      \inf_{n\geq N}a_n=-1.
+    \]
+    \pause
+    \begin{proof}
+        Los términos pares son $1+1/n$ y decrecen conforme crece $n$, así que el mayor de ellos en la cola ocurre en $e_N$. Los impares son $-1+1/n>-1$ y se acercan a $-1$ sin alcanzarlo; además, todos los términos pares son mayores que $-1$. Por tanto el ínfimo de cualquier cola es $-1$.
+    \end{proof}
+    \pause
+    En consecuencia,
+    \[
+      \limsup_{n\to\infty}a_n=1,\qquad
+      \liminf_{n\to\infty}a_n=-1.
+    \]
+    Como difieren, $a_n$ diverge.
+\end{frame}
+
+\begin{frame}{Cómo se mueven los extremos de las colas}
+    \centering
+    \input{FigurasClase4/ExtremosColasOscilacion.tex}
+    \pause
+    \begin{block}{Lectura del gráfico}
+        El supremo $U_N$ desciende por escalones hacia $1$, mientras el ínfimo de cada cola es $L_N=-1$. Los términos siguen oscilando entre ambos niveles.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Ejemplo: picos muy poco frecuentes}
+    Definamos
+    \[
+      a_n=\begin{cases}
+        1,& n\text{ es un cuadrado perfecto},\\
+        0,& n\text{ no es un cuadrado perfecto}.
+      \end{cases}
+    \]
+    \pause
+    \begin{columns}[T,onlytextwidth]
+        \column{.48\textwidth}
+        \begin{block}{Los picos nunca desaparecen}
+            Para cualquier $N$, existe $k$ con $k^2\geq N$. Entonces $a_{k^2}=1$ dentro de esa cola.
+        \end{block}
+        \column{.48\textwidth}
+        \begin{exampleblock}{Los ceros tampoco}
+            Entre cuadrados consecutivos,
+            \[
+              k^2<k^2+1<(k+1)^2,
+            \]
+            así que $a_{k^2+1}=0$.
+        \end{exampleblock}
+    \end{columns}
+    \pause
+    \centering Por escasos que sean, los picos afectan el límite superior si reaparecen arbitrariamente lejos.
+\end{frame}
+
+\begin{frame}{Una figura de los picos en cuadrados}
+    \centering
+    \input{FigurasClase4/PicosCuadrados.tex}
+    \pause
+    \begin{block}{Demostración con supremos e ínfimos}
+        Cada cola contiene al menos un $1$ y un $0$. Como todos los términos son $0$ o $1$, cada cola tiene supremo $1$ e ínfimo $0$. Así, $\limsup a_n=1$ y $\liminf a_n=0$.
+    \end{block}
+\end{frame}
+
+\section{Series}
+\begin{frame}{Una serie se estudia mediante sus sumas parciales}
+    \small
+    Dada una sucesión $(a_n)$, definimos la suma parcial número $N$ por
+    \[
+      S_N=a_1+a_2+\cdots+a_N=\sum_{n=1}^{N}a_n.
+    \]
+    \pause
+    \begin{definition}[Serie convergente]
+        Decimos que $\sum_{n=1}^{\infty}a_n$ converge a $S$ cuando la sucesión de sumas parciales $(S_N)$ converge a $S$. En ese caso escribimos
+        \[
+          \sum_{n=1}^{\infty}a_n=S.
+        \]
+        Si $(S_N)$ no converge, la serie diverge.
+    \end{definition}
+    \pause
+    \begin{alertblock}{Importante}
+        Una serie infinita no se define sumando «de una vez» infinitos términos: se define estudiando el límite de sus sumas finitas.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Ejemplo visual: acumular mitades}
+    \small
+    Consideremos $\displaystyle\sum_{n=1}^{\infty}\frac1{2^n}$. Sus sumas parciales son
+    \[
+      S_N=\frac12+\frac14+\cdots+\frac1{2^N}.
+    \]
+    \pause
+    \centering
+    \input{FigurasClase4/SumasParcialesGeometrica.tex}
+    \pause
+    \begin{exampleblock}{Lectura}
+        Cada nuevo término añade un poquito, y las sumas parciales se acercan a $1$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Si la serie converge, sus términos tienden a cero}
+    \small
+    \begin{theorem}[Condición necesaria]
+        Si $\sum_{n=1}^{\infty}a_n$ converge, entonces $a_n\to0$.
+    \end{theorem}
+    \pause
+    \begin{proof}
+        Escribamos $S_N=\sum_{n=1}^{N}a_n$ y supongamos $S_N\to S$. Para $n\geq2$, $a_n=S_n-S_{n-1}$. Como ambos sumandos tienden a $S$,
+        \[a_n=S_n-S_{n-1}\longrightarrow S-S=0.\]
+    \end{proof}
+    \pause
+    \begin{alertblock}{Pero cuidado}
+        Es necesaria, pero no suficiente: veremos que $1/n\to0$ aunque $\sum 1/n$ diverge.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{¿Cuándo converge la serie geométrica?}
+    \small
+    Si $|r|<1$, entonces $r^N\to0$ y
+    \[S_N=\sum_{n=0}^{N}r^n=\frac{1-r^{N+1}}{1-r}\longrightarrow\frac1{1-r}.\]
+    \pause
+    \begin{block}{Una justificación de $r^N\to0$}
+        Para $q=|r|\in(0,1)$, sea $c=q^{-1}-1>0$. El binomio da
+        \[0\leq q^N\leq\frac1{1+Nc}\longrightarrow0.\]
+        Si $r=0$, el resultado es inmediato.
+    \end{block}
+    \pause
+    \begin{exampleblock}{Resultado}
+        $\displaystyle\sum_{n=0}^{\infty}r^n=\frac1{1-r}$; por ejemplo, $1+\frac13+\frac19+\cdots=\frac32$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Ejemplo: una serie telescópica}
+    \small
+    Consideremos $\displaystyle\sum_{n=1}^{\infty}\frac1{n(n+1)}$. Descomponemos cada término:
+    \[\frac1{n(n+1)}=\frac1n-\frac1{n+1}.\]
+    \pause
+    \begin{exampleblock}{Sumas parciales}
+        \begin{align*}
+          S_N&=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+\left(\frac1N-\frac1{N+1}\right)\\
+             &=1-\frac1{N+1}\longrightarrow1.
+        \end{align*}
+        Por tanto, $\displaystyle\sum_{n=1}^{\infty}\frac1{n(n+1)}=1$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Por qué la serie telescópica converge}
+    Verifiquemos el límite usando la definición. Dado $\varepsilon>0$, elija $N$ suficientemente grande para que
+    \[
+      \frac1{N+1}<\varepsilon.
+    \]
+    \pause
+    Entonces, para toda suma parcial con índice $M\geq N$,
+    \[
+      |S_M-1|=\left|1-\frac1{M+1}-1\right|
+      =\frac1{M+1}\leq\frac1{N+1}<\varepsilon.
+    \]
+    \pause
+    \begin{block}{Conclusión}
+        La sucesión de sumas parciales converge a $1$. La cancelación algebraica explica la fórmula; la estimación final justifica la convergencia.
+    \end{block}
+\end{frame}
+
+\begin{frame}{La serie armónica: una falsa intuición}
+    La condición necesaria dice que si una serie converge, sus términos deben tender a cero. Pero la conversa no es cierta.
+    \pause
+    \begin{alertblock}{Un candidato engañoso}
+        En la serie armónica
+        \[
+          1+\frac12+\frac13+\frac14+\cdots,
+        \]
+        los términos $1/n$ sí tienden a cero. Sin embargo, la serie diverge.
+    \end{alertblock}
+    \pause
+    \begin{exampleblock}{La estrategia}
+        Agruparemos los términos entre potencias consecutivas de $2$. Cada bloque completo aporta al menos $1/2$, sin importar cuán lejos en la suma aparezca.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Cada bloque armónico aporta una mitad}
+    \centering
+    \input{FigurasClase4/BloquesDiadicosArmonica.tex}
+    \pause
+    \begin{exampleblock}{Cómo leerlo}
+        En cada bloque, las barras doradas marcan una cota inferior común. El área dorada total de cada grupo representa una contribución de al menos $1/2$.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Demostración por bloques diádicos}
+    Para $k\geq0$, en el bloque $2^k+1,\ldots,2^{k+1}$ hay $2^k$ términos y cada uno satisface
+    \[
+      \frac1n\geq\frac1{2^{k+1}}.
+    \]
+    \pause
+    Por consiguiente,
+    \[
+      \sum_{n=2^k+1}^{2^{k+1}}\frac1n
+      \geq 2^k\cdot\frac1{2^{k+1}}=\frac12.
+    \]
+    \pause
+    \begin{block}{Sumamos bloques completos}
+        Para $K\geq1$,
+        \[
+          S_{2^K}=1+\sum_{k=0}^{K-1}\sum_{n=2^k+1}^{2^{k+1}}\frac1n
+          \geq 1+\frac K2.
+        \]
+        \pause
+        El lado derecho crece sin límite, así que las sumas parciales no convergen: la serie armónica diverge.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Lo que enseña el contraste}
+    \begin{columns}[T,onlytextwidth]
+        \column{.48\textwidth}
+        \begin{exampleblock}{Geométrica}
+            \[
+              \sum_{n=1}^{\infty}\frac1{2^n}=1.
+            \]
+            Los términos tienden a cero y las sumas parciales se estabilizan.
+        \end{exampleblock}
+        \column{.48\textwidth}
+        \begin{alertblock}{Armónica}
+            \[
+              \sum_{n=1}^{\infty}\frac1n=\infty.
+            \]
+            Los términos también tienden a cero, pero los bloques siguen aportando una cantidad positiva.
+        \end{alertblock}
+    \end{columns}
+    \pause
+    \vspace{.25cm}
+    \centering\small Que cada paso sea pequeño no garantiza que la acumulación total sea finita.
+\end{frame}
+
+\begin{frame}{Ejercicios}
+    Intente justificar cada respuesta antes de avanzar.
+    \pause
+    \begin{enumerate}[<+->]
+        \item Si $a_n=2$ para $n$ par y $a_n=-3$ para $n$ impar, calcule $\limsup a_n$ y $\liminf a_n$. ¿Converge?
+        \item Encuentre la suma de $\displaystyle\sum_{n=0}^{\infty}\left(\frac14\right)^n$.
+        \item Explique por qué $a_n\to0$ es necesario pero no suficiente para que $\sum a_n$ converja.
+    \end{enumerate}
+    \pause
+    \vspace{.25cm}
+    \begin{exampleblock}{Pistas}
+        En (1), toda cola contiene ambos valores. En (2), identifique la razón geométrica. En (3), compare la serie geométrica con la armónica.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Soluciones}
+    \begin{enumerate}[<+->]
+        \item Toda cola tiene supremo $2$ e ínfimo $-3$. Por tanto
+        \[
+          \limsup a_n=2,\qquad\liminf a_n=-3.
+        \]
+        Como no coinciden, la sucesión no converge.
+        \item Aquí $r=1/4$, así que
+        \[
+          \sum_{n=0}^{\infty}\left(\frac14\right)^n
+          =\frac1{1-1/4}=\frac43.
+        \]
+        \item Si una serie converge, sus términos tienden a cero; pero la armónica muestra que esa condición no basta. En cambio, la geométrica $\sum 2^{-n}$ sí converge.
+    \end{enumerate}
+\end{frame}
+
+
+
+\end{document}

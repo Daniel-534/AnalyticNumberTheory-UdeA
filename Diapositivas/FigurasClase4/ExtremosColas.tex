@@ -1,0 +1,10 @@
+    \begin{tikzpicture}[x=.72cm,y=1.0cm]
+        \draw[->] (0,0) -- (11.8,0) node[right] {$n$};
+        \draw[->] (0,-1.5) -- (0,2.05) node[above] {$a_n$};
+        \draw[dashed,DeepGreen] (0,1) -- (11,1) node[right,black] {$\limsup a_n$};
+        \draw[dashed,UdeAGreen] (0,-1) -- (11,-1) node[right,black] {$\liminf a_n$};
+        \foreach \n/\y in {1/0,2/1.5,3/-.67,4/1.25,5/-.8,6/1.17,7/-.86,8/1.13,9/-.89,10/1.1} {
+            \draw[gray!55] (\n,0) -- (\n,\y);
+            \fill[UdeAGreen] (\n,\y) circle (2.5pt);
+        }
+    \end{tikzpicture}

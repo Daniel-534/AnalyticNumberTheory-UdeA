@@ -1,0 +1,13 @@
+    \begin{tikzpicture}[x=.48cm,y=1.15cm]
+        \draw[->] (0,0) -- (21.5,0) node[right] {$n$};
+        \draw[->] (0,-.12) -- (0,1.5) node[above] {$a_n$};
+        \draw[dashed,DeepGreen] (0,1) -- (20.5,1) node[right,black] {$\limsup a_n=1$};
+        \draw[dashed,UdeAGreen] (0,0) -- (20.5,0) node[right,black,yshift=-8pt] {$\liminf a_n=0$};
+        \foreach \n in {1,4,9,16} {
+            \draw[WarmGold!80!black] (\n,0) -- (\n,1);
+            \fill[WarmGold!80!black] (\n,1) circle (2.7pt);
+        }
+        \foreach \n in {2,3,5,6,7,8,10,11,12,13,14,15,17,18,19,20} {
+            \fill[UdeAGreen] (\n,0) circle (2.2pt);
+        }
+    \end{tikzpicture}
