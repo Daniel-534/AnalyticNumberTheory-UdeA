@@ -54,7 +54,25 @@ Every convergent real sequence is bounded.
 Let $a_n\to L$. Taking $\varepsilon=1$, there is an index $N$ such that $|a_n-L|<1$ for every $n\geq N$. Thus $|a_n|<|L|+1$ for all such $n$. The finitely many terms $a_1,\ldots,a_{N-1}$ are also bounded, so the entire sequence is bounded.
 \end{proof}
 
-\clearpage
+\begin{example}[Decimal truncations converge to $\sqrt{2}$]
+For $n\geq1$, define
+\[
+ x_n=\frac{\lfloor 10^n\sqrt{2}\rfloor}{10^n}.
+\]
+Thus $x_n$ is the truncation of $\sqrt{2}$ after $n$ decimal places. We claim that $x_n\to\sqrt{2}$.
+\end{example}
+
+\begin{proof}
+For every real number $y$, $y-1<\lfloor y\rfloor\leq y$. Applying this to $y=10^n\sqrt{2}$ and dividing by $10^n$ gives
+\[
+ 0\leq\sqrt{2}-x_n<10^{-n}.
+\]
+Given $\varepsilon>0$, choose $N$ so large that $10^{-N}<\varepsilon$. For $n\geq N$,
+\[
+ |x_n-\sqrt{2}|<10^{-n}\leq10^{-N}<\varepsilon,
+\]
+which proves the claim.
+\end{proof}
 
 \begin{definition}[Cauchy sequence]
 A real sequence $(a_n)$ is a Cauchy sequence if for every $\varepsilon>0$ there is an integer $N$ such that
@@ -110,6 +128,95 @@ Suppose $a_n\to L$. Given $\varepsilon>0$, choose $N$ such that $|a_n-L|<\vareps
 Therefore $(a_n)$ is Cauchy.
 \end{proof}
 
+\begin{example}[Bounded does not mean Cauchy]
+The sequence $a_n=(-1)^n$ is bounded, but it is not Cauchy.
+\end{example}
+
+\begin{proof}
+For any proposed index $N$, choose $m\geq N$ and let $n=m+1$. Consecutive terms have opposite signs, so
+\[
+ |a_m-a_n|=2.
+\]
+Taking $\varepsilon=1$ shows that no $N$ can satisfy the Cauchy condition. Thus boundedness alone does not force terms in the tail to become close to one another.
+\end{proof}
+
+\begin{example}[A direct Cauchy estimate]
+The sequence $b_n=1/n$ is Cauchy.
+\end{example}
+
+\begin{proof}
+Given $\varepsilon>0$, choose $N>1/\varepsilon$. If $m,n\geq N$, assume without loss of generality that $m\leq n$. Then
+\[
+ |b_m-b_n|=\frac1m-\frac1n\leq\frac1m\leq\frac1N<\varepsilon.
+\]
+The same estimate applies with $m$ and $n$ interchanged, so $(b_n)$ is Cauchy.
+\end{proof}
+\begin{example}[A rational expression with limit three]
+Show directly from the definition that
+\[
+ a_n=\frac{3n-2}{n+4}\longrightarrow 3.
+\]
+\end{example}
+
+\begin{proof}[Solution]
+Subtracting the proposed limit gives the exact error
+\[
+ |a_n-3|=\left|\frac{3n-2-3(n+4)}{n+4}\right|
+ =\frac{14}{n+4}<\frac{14}{n}.
+\]
+Given $\varepsilon>0$, choose an integer $N>14/\varepsilon$. For every $n\geq N$,
+\[
+ |a_n-3|<\frac{14}{n}\leq\frac{14}{N}<\varepsilon.
+\]
+Thus $a_n\to3$.
+\end{proof}
+
+\begin{example}[A quotient that tends to zero]
+For $a_n=n/(n^2+1)$, prove that $a_n\to0$.
+\end{example}
+
+\begin{proof}[Solution]
+For every $n\geq1$,
+\[
+ 0\leq\frac{n}{n^2+1}\leq\frac{n}{n^2}=\frac1n.
+\]
+Given $\varepsilon>0$, choose an integer $N>1/\varepsilon$. If $n\geq N$, then
+\[
+ |a_n-0|=a_n\leq\frac1n\leq\frac1N<\varepsilon.
+\]
+Hence $a_n\to0$. The estimate shows how a simple upper bound can replace a more complicated exact expression.
+\end{proof}
+
+\begin{example}[A Cauchy sequence with square-root decay]
+Show directly that $a_n=1/\sqrt{n}$ is a Cauchy sequence.
+\end{example}
+
+\begin{proof}[Solution]
+Let $\varepsilon>0$ and choose an integer $N>4/\varepsilon^2$. For $m,n\geq N$, the triangle inequality gives
+\[
+ |a_m-a_n|\leq\frac1{\sqrt m}+\frac1{\sqrt n}
+ \leq\frac2{\sqrt N}<\varepsilon.
+\]
+This verifies the Cauchy condition without first identifying a limit.
+\end{proof}
+
+\begin{example}[A polynomial quotient with a finite limit]
+Find the limit of $b_n=(2n^2-3)/(n^2+1)$ and justify it using an explicit estimate.
+\end{example}
+
+\begin{proof}[Solution]
+The difference from $2$ is
+\[
+ |b_n-2|=\left|\frac{2n^2-3-2(n^2+1)}{n^2+1}\right|
+ =\frac5{n^2+1}<\frac5{n^2}.
+\]
+Given $\varepsilon>0$, choose an integer $N>\sqrt{5/\varepsilon}$. For $n\geq N$,
+\[
+ |b_n-2|<\frac5{n^2}\leq\frac5{N^2}<\varepsilon.
+\]
+Therefore $b_n\to2$.
+\end{proof}
+
 \subsection{Limit Superior and Limit Inferior}
 
 For a bounded real sequence, each tail has a supremum and an infimum. The supremum of the tails decreases as the starting index increases, while the infimum of the tails increases.
@@ -159,6 +266,84 @@ Conversely, suppose both quantities equal $L$. For any $\varepsilon>0$, the defi
 \label{fig:limsup-liminf}
 \end{figure}
 
+\begin{example}[Two persistent oscillation levels]
+Consider $a_n=(-1)^n+1/n$, as in Figure~\ref{fig:limsup-liminf}. Its limit superior is $1$ and its limit inferior is $-1$, so the sequence does not converge.
+\end{example}
+
+\begin{proof}
+In every tail, the even-indexed terms are $1+1/n$, and their largest value occurs at the first even index $e_N\geq N$. All odd-indexed terms are at most $0$, so
+\[
+ \sup_{n\geq N}a_n=1+\frac1{e_N}\longrightarrow1.
+\]
+Every term is at least $-1$, while the odd-indexed terms approach $-1$ along every tail. Hence $\inf_{n\geq N}a_n=-1$ for every $N$. Taking the infimum of the tail suprema and the supremum of the tail infima gives $\limsup a_n=1$ and $\liminf a_n=-1$.
+\end{proof}
+
+\begin{example}[Rare spikes determine the limit superior]
+Define a sequence by
+\[
+ a_n=\begin{cases}
+ 1,&n\text{ is a perfect square},\\
+ 0,&n\text{ is not a perfect square}.
+ \end{cases}
+\]
+Although the value $1$ appears only at square indices, it appears arbitrarily far out; meanwhile, zeros also appear arbitrarily far out.
+\end{example}
+
+\begin{proof}
+Given any $N$, choose $k$ with $k^2\geq N$. Then $a_{k^2}=1$. Also, $k^2<k^2+1<(k+1)^2$, so $a_{k^2+1}=0$, and both indices lie in the tail beginning at $N$. Since all terms are either $0$ or $1$, every tail has supremum $1$ and infimum $0$. Therefore
+\[
+ \limsup_{n\to\infty}a_n=1,\qquad \liminf_{n\to\infty}a_n=0.
+\]
+Since these two values differ, the characterization above shows that the sequence does not converge, despite its long stretches of zeros.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.48cm,y=1.15cm]
+    \draw[->] (0,0) -- (21.5,0) node[right] {$n$};
+    \draw[->] (0,-0.12) -- (0,1.45) node[above] {$a_n$};
+    \draw[dashed,gray] (0,1) -- (20.5,1) node[right,black] {$1$};
+    \foreach \n in {2,3,5,6,7,8,10,11,12,13,14,15,17,18,19,20} {
+        \fill[blue!65!black] (\n,0) circle (2pt);
+    }
+    \foreach \n in {1,4,9,16} {
+        \fill[red!70!black] (\n,1) circle (2.5pt);
+    }
+\end{tikzpicture}
+\caption{The sequence that equals $1$ at square indices and $0$ elsewhere. Each tail contains both values.}
+\label{fig:square-spikes-limsup}
+\end{figure}
+\begin{example}[Oscillation whose amplitude shrinks]
+Let $a_n=4+(-1)^n/n$. Compute the supremum and infimum of each tail, then find the limit superior and limit inferior.
+\end{example}
+
+\begin{proof}[Solution]
+Let $e_N$ be the least even integer at least $N$, and let $o_N$ be the least odd integer at least $N$. The even-indexed terms are $4+1/n$ and decrease toward $4$; the odd-indexed terms are $4-1/n$ and increase toward $4$. Thus
+\[
+ \sup_{n\geq N}a_n=4+\frac1{e_N},
+ \qquad
+ \inf_{n\geq N}a_n=4-\frac1{o_N}.
+\]
+As $N\to\infty$, both $e_N$ and $o_N$ tend to infinity, so both tail extrema tend to $4$. Consequently,
+\[
+ \limsup_{n\to\infty}a_n=\liminf_{n\to\infty}a_n=4,
+\]
+and the characterization theorem implies $a_n\to4$.
+\end{proof}
+
+\begin{example}[Prime indices create persistent spikes]
+Define $a_n=2$ when $n$ is prime and $a_n=0$ otherwise. Find $\limsup a_n$ and $\liminf a_n$.
+\end{example}
+
+\begin{proof}[Solution]
+There are primes larger than every $N$: if there were only finitely many primes $p_1,\ldots,p_k$, any prime divisor of $p_1\cdots p_k+1$ would not be on that list. There are also composite integers larger than every $N$, for example sufficiently large even integers. Hence every tail contains both a term equal to $2$ and a term equal to $0$. Since all terms belong to $\{0,2\}$,
+\[
+ \sup_{n\geq N}a_n=2,\qquad \inf_{n\geq N}a_n=0
+ \quad\text{for every }N.
+\]
+It follows that $\limsup a_n=2$ and $\liminf a_n=0$, so the sequence does not converge. The example shows that even sparse values affect the limit superior when they occur arbitrarily far out.
+\end{proof}
+
 \subsection{Series}
 
 \begin{definition}[Series and partial sums]
@@ -205,3 +390,253 @@ Since $r^{N+1}\to0$, the geometric series converges and
  \sum_{n=0}^{\infty}r^n=\frac{1}{1-r}.
 \]
 \end{example}
+\begin{proof}[Proof of the geometric-series formula]
+Multiplying the finite sum by $1-r$ makes all intermediate powers cancel:
+\[
+ (1-r)\sum_{n=0}^{N}r^n=1-r^{N+1}.
+\]
+Since $r\neq1$, division gives the stated formula. To justify the limit, put $q=|r|$. If $q=0$, the powers are eventually zero. If $0<q<1$, let $c=q^{-1}-1>0$. The binomial theorem gives
+\[
+ q^{-N}=(1+c)^N\geq1+Nc,
+ \qquad
+ 0\leq q^N\leq\frac1{1+Nc}\longrightarrow0.
+\]
+Thus $r^{N+1}\to0$, and the partial sums tend to $1/(1-r)$.
+\end{proof}
+
+\begin{example}[A telescoping series with sum one]
+The series
+\[
+ \sum_{n=1}^{\infty}\frac{1}{n(n+1)}
+\]
+converges, and its sum is $1$.
+\end{example}
+
+\begin{proof}
+Use the decomposition
+\[
+ \frac{1}{n(n+1)}=\frac1n-\frac1{n+1}.
+\]
+The partial sums telescope:
+\[
+ S_N=\sum_{n=1}^{N}\left(\frac1n-\frac1{n+1}\right)=1-\frac1{N+1}.
+\]
+Given $\varepsilon>0$, choose $N$ such that $1/(N+1)<\varepsilon$. Then $|S_N-1|<\varepsilon$, so $S_N\to1$.
+\end{proof}
+
+\begin{example}[The harmonic series: terms vanish, but the series diverges]
+The harmonic series $\sum_{n=1}^{\infty}1/n$ diverges, even though its terms tend to zero.
+\end{example}
+
+\begin{proof}
+Let $S_N=\sum_{n=1}^{N}1/n$. For each $k\geq0$, the block from $2^k+1$ through $2^{k+1}$ has $2^k$ terms, each at least $1/2^{k+1}$. Hence
+\[
+ S_{2^{k+1}}-S_{2^k}
+ =\sum_{n=2^k+1}^{2^{k+1}}\frac1n
+ \geq 2^k\frac1{2^{k+1}}=\frac12.
+\]
+For any $N$, choose $k$ with $2^k\geq N$. The two partial sums indexed by $2^k$ and $2^{k+1}$ then differ by at least $1/2$, so $(S_N)$ is not Cauchy (take $\varepsilon=1/2$). Every convergent sequence is Cauchy; therefore the series diverges. This shows why the necessary condition $a_n\to0$ does not by itself guarantee convergence of a series.
+\end{proof}
+\begin{example}[A divergent series whose terms do not vanish]
+Show that $\displaystyle\sum_{n=1}^{\infty}\frac{n}{n+1}$ diverges.
+\end{example}
+
+\begin{proof}[Solution]
+Its terms satisfy
+\[
+ \frac{n}{n+1}=1-\frac1{n+1}\longrightarrow1\neq0.
+\]
+The necessary condition for convergence of a series says that its terms must tend to zero. Therefore this series diverges. Unlike the harmonic series, it fails the necessary condition immediately.
+\end{proof}
+
+\begin{example}[The series of reciprocal squares converges]
+Prove that $\displaystyle\sum_{n=1}^{\infty}1/n^2$ converges by grouping terms between consecutive powers of $2$.
+\end{example}
+
+\begin{proof}[Solution]
+For each $k\geq0$, the block $2^k\leq n<2^{k+1}$ contains $2^k$ terms, and each is at most $1/(2^k)^2$. Thus
+\[
+ \sum_{n=2^k}^{2^{k+1}-1}\frac1{n^2}
+ \leq 2^k\frac1{2^{2k}}=2^{-k}.
+\]
+Given $\varepsilon>0$, choose $K$ so large that $\sum_{k=K}^{\infty}2^{-k}=2^{1-K}<\varepsilon$, and set $N=2^K$. If $m>n\geq N$, the terms from $n+1$ through $m$ lie in blocks with index at least $K$. Therefore
+\[
+ 0\leq S_m-S_n\leq\sum_{k=K}^{\infty}2^{-k}<\varepsilon.
+\]
+The partial sums are Cauchy. By completeness of $\mathbb{R}$, they converge, so the series converges.
+\end{proof}
+
+\begin{example}[A comparison with a geometric tail]
+Show that $\displaystyle\sum_{n=1}^{\infty}\frac1{2^n+1}$ converges.
+\end{example}
+
+\begin{proof}[Solution]
+For every $n\geq1$,
+\[
+ 0<\frac1{2^n+1}<\frac1{2^n}.
+\]
+Given $\varepsilon>0$, choose $N$ so that $2^{-N}<\varepsilon$. For $m>n\geq N$, the difference of partial sums satisfies
+\[
+ 0<S_m-S_n=\sum_{j=n+1}^{m}\frac1{2^j+1}
+ <\sum_{j=n+1}^{m}\frac1{2^j}
+ <\sum_{j=n+1}^{\infty}\frac1{2^j}=\frac1{2^n}\leq\frac1{2^N}<\varepsilon.
+\]
+Thus the partial sums form a Cauchy sequence. Completeness of $\mathbb{R}$ gives convergence, without requiring a closed form for the sum.
+\end{proof}
+
+\begin{example}[A three-term telescoping series]
+Evaluate $\displaystyle\sum_{n=1}^{\infty}\frac1{n(n+1)(n+2)}$.
+\end{example}
+
+\begin{proof}[Solution]
+Rewrite each term as a difference:
+\[
+ \frac1{n(n+1)(n+2)}
+ =\frac12\left(\frac1{n(n+1)}-\frac1{(n+1)(n+2)}\right).
+\]
+In the $N$th partial sum, all intermediate terms cancel, leaving
+\[
+ S_N=\frac12\left(\frac12-\frac1{(N+1)(N+2)}\right)
+ =\frac14-\frac1{2(N+1)(N+2)}.
+\]
+The remainder tends to zero, so the series converges to $1/4$.
+\end{proof}
+
+\subsection{Additional Worked Examples}
+
+The examples below provide further practice with epsilon estimates, tail extrema, and partial sums.
+
+\paragraph{Sequences and Cauchy behavior.}
+
+\begin{example}[A radical sequence with a finite limit]
+Show that
+\[
+ a_n=\sqrt{n^2+3n}-n
+\]
+converges, and find its limit.
+\end{example}
+
+\begin{proof}[Solution]
+Rationalizing gives
+\[
+ a_n=\frac{3n}{\sqrt{n^2+3n}+n}
+     =\frac{3}{\sqrt{1+3/n}+1}.
+\]
+Thus the candidate limit is $3/2$. Put $t_n=\sqrt{1+3/n}$. A second rationalization yields
+\[
+ \left|a_n-\frac32\right|
+ =\frac{3(t_n-1)}{2(t_n+1)}
+ =\frac{9}{2n(t_n+1)^2}
+ \leq\frac{9}{8n},
+\]
+since $t_n\geq1$. Given $\varepsilon>0$, choose an integer $N>9/(8\varepsilon)$. For every $n\geq N$,
+\[
+ \left|a_n-\frac32\right|\leq\frac{9}{8n}\leq\frac{9}{8N}<\varepsilon.
+\]
+Therefore $a_n\to3/2$.
+\end{proof}
+
+\begin{example}[An alternating sequence has no limit]
+The sequence $a_n=(-1)^n$ does not converge.
+\end{example}
+
+\begin{proof}[Solution]
+Its even-indexed terms satisfy $a_{2k}=1$, while its odd-indexed terms satisfy $a_{2k+1}=-1$. If $(a_n)$ converged to $L$, both subsequences would also converge to $L$, because their indices tend to infinity. But the even subsequence is constantly $1$ and the odd subsequence is constantly $-1$. By uniqueness of limits this would force $L=1$ and $L=-1$, a contradiction. Hence $(a_n)$ diverges.
+\end{proof}
+
+\begin{example}[An oscillating sequence can still be Cauchy]
+For $a_n=1+(-1)^n/n$, prove directly that $(a_n)$ is Cauchy.
+\end{example}
+
+\begin{proof}[Solution]
+Given $\varepsilon>0$, choose an integer $N>2/\varepsilon$. If $m,n\geq N$, then
+\[
+ |a_m-a_n|
+ =\left|\frac{(-1)^m}{m}-\frac{(-1)^n}{n}\right|
+ \leq\frac1m+\frac1n
+ \leq\frac2N<\varepsilon.
+\]
+This is precisely the Cauchy condition. The alternating signs do not prevent the terms from becoming arbitrarily close, because their magnitudes tend to zero.
+\end{proof}
+
+\paragraph{Tail extrema.}
+
+\begin{example}[Tail extrema of the reciprocal sequence]
+For $a_n=1/n$, compute $\limsup a_n$ and $\liminf a_n$ from their definitions.
+\end{example}
+
+\begin{proof}[Solution]
+For every $N\geq1$, the largest term in the tail is $1/N$, while the infimum of the positive terms in the tail is $0$. Thus
+\[
+ \sup_{n\geq N}a_n=\frac1N,
+ \qquad
+ \inf_{n\geq N}a_n=0.
+\]
+Taking the required infimum and supremum over $N$ gives
+\[
+ \limsup_{n\to\infty}a_n=\inf_{N\geq1}\frac1N=0,
+ \qquad
+ \liminf_{n\to\infty}a_n=\sup_{N\geq1}0=0.
+\]
+The two tail limits agree, as expected for a sequence converging to zero.
+\end{proof}
+
+\begin{example}[A periodic sequence and its tail limits]
+Let $(a_n)$ repeat the values $-2,4,1$ in that order; equivalently, set
+\[
+ a_n=\begin{cases}
+ -2,&n\equiv1\pmod 3,\\
+ 4,&n\equiv2\pmod 3,\\
+ 1,&n\equiv0\pmod 3.
+ \end{cases}
+\]
+Find its limit superior and limit inferior.
+\end{example}
+
+\begin{proof}[Solution]
+Every tail contains terms from all three residue classes modulo $3$. Therefore every tail has supremum $4$ and infimum $-2$. It follows directly from the definitions that
+\[
+ \limsup_{n\to\infty}a_n=4,
+ \qquad
+ \liminf_{n\to\infty}a_n=-2.
+\]
+Since these values are different, the sequence does not converge.
+\end{proof}
+
+\paragraph{Series and partial sums.}
+
+\begin{example}[An alternating geometric series]
+Evaluate
+\[
+ \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{3^n}.
+\]
+\end{example}
+
+\begin{proof}[Solution]
+This is a geometric series with first term $1/3$ and ratio $-1/3$. Its $N$th partial sum is
+\[
+ S_N=\frac13\,\frac{1-(-1/3)^N}{1+1/3}
+    =\frac14\left(1-\left(-\frac13\right)^N\right).
+\]
+As $N\to\infty$, $(-1/3)^N\to0$, so the series converges to $1/4$.
+\end{proof}
+
+\begin{example}[A telescoping series with a two-step shift]
+Evaluate
+\[
+ \sum_{n=1}^{\infty}\frac{1}{n(n+2)}.
+\]
+\end{example}
+
+\begin{proof}[Solution]
+Partial fractions give
+\[
+ \frac{1}{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right).
+\]
+Consequently, cancellation in the partial sum leaves
+\[
+ S_N=\frac12\left(1+\frac12-\frac1{N+1}-\frac1{N+2}\right)
+    =\frac34-\frac1{2(N+1)}-\frac1{2(N+2)}.
+\]
+The last two terms tend to zero, so $S_N\to3/4$. Hence the series converges to $3/4$.
+\end{proof}

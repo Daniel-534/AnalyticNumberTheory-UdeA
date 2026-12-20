@@ -41,6 +41,47 @@ Applying the Euclidean algorithm gives
 Therefore, $\gcd(252,198)=18$. Back-substitution gives $18=4\cdot252-5\cdot198$, illustrating Bézout's identity.
 \end{example}
 
+
+\begin{example}[The division algorithm with a negative dividend]
+Divide $-17$ by $5$. The division algorithm requires a remainder $r$ with $0\leq r<5$, so
+\[
+ -17=5(-4)+3.
+\]
+Thus the quotient is $-4$ and the remainder is $3$. Although $-17=5(-3)-2$ is also an integer equation, $-2$ is not an allowed remainder. The nonnegative-remainder condition makes the quotient and remainder unique even when the dividend is negative.
+\end{example}
+
+\begin{example}[A second Euclidean algorithm and its Bézout certificate]
+For $84$ and $30$, successive divisions give
+\[
+ 84=2\cdot30+24,\qquad 30=1\cdot24+6,\qquad 24=4\cdot6.
+\]
+The last nonzero remainder is $6$, so $\gcd(84,30)=6$. Substituting backwards,
+\[
+ 6=30-24=30-(84-2\cdot30)=3\cdot30-84.
+\]
+This identity does two jobs: it expresses the gcd as an integer linear combination, and it certifies that any common divisor of $84$ and $30$ must divide $6$.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=stealth]
+    \node[draw,rounded corners,fill=green!8,minimum width=3cm] (s0) at (-1.5,0) {$(252,198)$};
+    \node[draw,rounded corners,fill=green!8,minimum width=3cm] (s1) at (-1.5,-1.05) {$(198,54)$};
+    \node[draw,rounded corners,fill=green!8,minimum width=3cm] (s2) at (-1.5,-2.10) {$(54,36)$};
+    \node[draw,rounded corners,fill=green!8,minimum width=3cm] (s3) at (-1.5,-3.15) {$(36,18)$};
+    \node[draw,rounded corners,fill=green!22,minimum width=3cm] (s4) at (-1.5,-4.20) {$(18,0)$};
+    \draw[->,thick] (s0.south) -- (s1.north);
+    \draw[->,thick] (s1.south) -- (s2.north);
+    \draw[->,thick] (s2.south) -- (s3.north);
+    \draw[->,thick] (s3.south) -- (s4.north);
+    \node[anchor=west,font=\small] at (0.3,-0.525) {$252=1\cdot198+54$};
+    \node[anchor=west,font=\small] at (0.3,-1.575) {$198=3\cdot54+36$};
+    \node[anchor=west,font=\small] at (0.3,-2.625) {$54=1\cdot36+18$};
+    \node[anchor=west,font=\small] at (0.3,-3.675) {$36=2\cdot18+0$};
+\end{tikzpicture}
+\caption{The Euclidean algorithm replaces a pair by the divisor and remainder; the last nonzero entry is the gcd.}
+\label{fig:euclidean-algorithm}
+\end{figure}
 \subsection{Prime Numbers and Unique Factorization}
 
 \begin{definition}[Prime number]
@@ -55,6 +96,39 @@ Every integer $n>1$ is a product of primes, and this factorization is unique up 
 where $p_1<\cdots<p_k$ are primes and each $\alpha_j$ is a positive integer.
 \end{theorem}
 
+
+\begin{example}[Prime factorization records every divisor]
+Factor $360$ by splitting it into smaller factors:
+\[
+ 360=36\cdot10=(6\cdot6)(2\cdot5)
+ =2^3\cdot3^2\cdot5.
+\]
+The exponents are forced by unique factorization. Every positive divisor has the form $2^i3^j5^k$, where $0\leq i\leq3$, $0\leq j\leq2$, and $0\leq k\leq1$. There are therefore $(3+1)(2+1)(1+1)=24$ positive divisors. For instance, $45=2^0 3^2 5$ is a divisor, whereas $16=2^4$ is not because its exponent of $2$ exceeds the one in $360$.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={draw,circle,fill=green!12,inner sep=2pt,minimum size=7mm}]
+    \node (n360) at (0,3.2) {$360$};
+    \node (n36) at (-2.2,2.2) {$36$};
+    \node (n10) at (2.2,2.2) {$10$};
+    \node (n6a) at (-3.2,1.2) {$6$};
+    \node (n6b) at (-1.2,1.2) {$6$};
+    \node (n2a) at (-3.7,0.2) {$2$};
+    \node (n3a) at (-2.7,0.2) {$3$};
+    \node (n2b) at (-1.7,0.2) {$2$};
+    \node (n3b) at (-0.7,0.2) {$3$};
+    \node (n2c) at (1.6,1.2) {$2$};
+    \node (n5) at (2.8,1.2) {$5$};
+    \draw (n360)--(n36) (n360)--(n10);
+    \draw (n36)--(n6a) (n36)--(n6b);
+    \draw (n6a)--(n2a) (n6a)--(n3a);
+    \draw (n6b)--(n2b) (n6b)--(n3b);
+    \draw (n10)--(n2c) (n10)--(n5);
+\end{tikzpicture}
+\caption{A factor tree for $360$; the prime leaves give $360=2^3\cdot3^2\cdot5$.}
+\label{fig:factor-tree-360}
+\end{figure}
 \begin{theorem}[Infinitude of primes]
 There are infinitely many prime numbers.
 \end{theorem}
@@ -63,6 +137,14 @@ There are infinitely many prime numbers.
 Suppose that the complete list of primes were $p_1,\ldots,p_k$. The integer $N=p_1p_2\cdots p_k+1$ is greater than $1$, so it has a prime divisor. None of $p_1,\ldots,p_k$ divides $N$, since each leaves remainder $1$ upon division into $N$. This contradicts the assumption that the list contained every prime.
 \end{proof}
 
+
+\begin{example}[Euclid's construction need not itself be prime]
+Starting with the primes $2,3,5,7,11,13$ gives
+\[
+ 2\cdot3\cdot5\cdot7\cdot11\cdot13+1=30031=59\cdot509.
+\]
+The constructed number is composite, so Euclid's argument does not claim that the product of a list of primes plus one is always prime. It claims that this number has a prime divisor outside the original list; here both $59$ and $509$ are new primes.
+\end{example}
 \subsection{Congruences and Residue Classes}
 
 \begin{definition}[Congruence]
@@ -83,6 +165,33 @@ and the set of residue classes is
 \]
 Addition and multiplication of residue classes are defined by $[a]_m+[b]_m=[a+b]_m$ and $[a]_m[b]_m=[ab]_m$. These operations do not depend on the chosen representatives.
 
+
+\begin{example}[Finding the least nonnegative residue]
+The division algorithm gives $-17=5(-4)+3$, so
+\[
+ -17\equiv3\pmod5.
+\]
+Also $23\equiv3\pmod5$, since $23-3=4\cdot5$. Thus $-17$ and $23$ belong to the same class, namely $[3]_5=\{3+5q:q\in\mathbb{Z}\}$. The representative $3$ is the unique one in $\{0,1,2,3,4\}$.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={draw,circle,fill=blue!8,minimum size=1.05cm,inner sep=2pt}]
+    \node (r0) at (0,2.0) {$[0]_5$};
+    \node (r1) at (1.9,0.62) {$[1]_5$};
+    \node (r2) at (1.18,-1.62) {$[2]_5$};
+    \node (r3) at (-1.18,-1.62) {$[3]_5$};
+    \node (r4) at (-1.9,0.62) {$[4]_5$};
+    \draw[->,thick] (r0)--(r1);
+    \draw[->,thick] (r1)--(r2);
+    \draw[->,thick] (r2)--(r3);
+    \draw[->,thick] (r3)--(r4);
+    \draw[->,thick] (r4)--(r0);
+    \node[draw=none,fill=none,align=center] at (0,0) {add $1$\\modulo $5$};
+\end{tikzpicture}
+\caption{Adding one moves to the next residue class modulo $5$; after $[4]_5$ the cycle returns to $[0]_5$.}
+\label{fig:residue-cycle-mod5}
+\end{figure}
 \begin{theorem}[Solvability of a linear congruence]
 The congruence $ax\equiv b\pmod m$ has an integer solution $x$ if and only if $\gcd(a,m)\mid b$.
 \end{theorem}
@@ -91,6 +200,18 @@ The congruence $ax\equiv b\pmod m$ has an integer solution $x$ if and only if $\
 The congruence is equivalent to an equation $ax-b=km$ for some integer $k$, or $ax+(-k)m=b$. Every integer linear combination of $a$ and $m$ is divisible by $d=\gcd(a,m)$, so a solution requires $d\mid b$. Conversely, if $d\mid b$, Bézout's identity gives integers $u,v$ with $au+mv=d$. Multiplying by $b/d$ yields $a(u b/d)+m(v b/d)=b$, so $x=u b/d$ solves the congruence.
 \end{proof}
 
+
+\begin{example}[A non-coprime congruence]
+Consider $14x\equiv30\pmod{100}$. Since $\gcd(14,100)=2$ divides $30$, solutions exist. Dividing the congruence and modulus by $2$ gives
+\[
+ 7x\equiv15\pmod{50}.
+\]
+Because $7\cdot43=301\equiv1\pmod{50}$, multiply by $43$ to obtain
+\[
+ x\equiv43\cdot15=645\equiv45\pmod{50}.
+\]
+Thus modulo $100$ there are two solutions, $x\equiv45$ and $x\equiv95$. Indeed, $14\cdot45=630\equiv30$ and $14\cdot95=1330\equiv30\pmod{100}$. By contrast, $14x\equiv31\pmod{100}$ has no solution because $2=\gcd(14,100)$ does not divide $31$.
+\end{example}
 \subsection{Units and Euler's Totient Function}
 
 A residue class $[a]_m$ has a multiplicative inverse modulo $m$ precisely when $\gcd(a,m)=1$. These invertible classes form the group of units $(\mathbb{Z}/m\mathbb{Z})^\times$ under multiplication.
@@ -103,6 +224,33 @@ For a positive integer $m$, Euler's totient function is
 Thus $\varphi(m)$ is the number of invertible residue classes modulo $m$.
 \end{definition}
 
+
+\begin{theorem}[Product formula for Euler's totient]
+If $m=\prod_{j=1}^{k}p_j^{\alpha_j}$ is the prime factorization of $m$, then
+\[
+ \varphi(m)=m\prod_{j=1}^{k}\left(1-\frac1{p_j}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+An integer between $1$ and $m$ is relatively prime to $m$ exactly when it is divisible by none of the distinct primes $p_1,\ldots,p_k$. Of the $m$ integers, $m/p_i$ are divisible by $p_i$; inclusion--exclusion subtracts these counts, adds back those divisible by each pair of primes, and continues. Since every product of distinct $p_i$ divides $m$, the resulting count is
+\[
+ m-\sum_i\frac{m}{p_i}+\sum_{i<j}\frac{m}{p_ip_j}-\cdots
+ =m\prod_i\left(1-\frac1{p_i}\right).
+\]
+\end{proof}
+
+\begin{example}[Counting the units modulo $36$]
+The prime divisors of $36=2^2\cdot3^2$ are $2$ and $3$, so
+\[
+ \varphi(36)=36\left(1-\frac12\right)\left(1-\frac13\right)=12.
+\]
+Indeed, the integers from $1$ to $36$ relatively prime to $36$ are
+\[
+ 1,5,7,11,13,17,19,23,25,29,31,35.
+\]
+Each is odd and not divisible by $3$, and there are twelve of them.
+\end{example}
 \begin{theorem}[Euler's theorem]
 If $\gcd(a,m)=1$, then
 \[
@@ -120,10 +268,10 @@ The product on the right is invertible, so it can be cancelled, yielding the cla
 \end{proof}
 
 \begin{example}[Residue classes modulo $5$]
-The classes modulo $5$ are $[0]_5,[1]_5,[2]_5,[3]_5,[4]_5$. The invertible classes are $[1]_5,[2]_5,[3]_5,[4]_5$, so $\varphi(5)=4$. For example, Euler's theorem gives $2^4\equiv1\pmod5$.
+The classes modulo $5$ are $[0]_5,[1]_5,[2]_5,[3]_5,[4]_5$. Since $5$ is prime, every nonzero class has a multiplicative inverse, so the units are $[1]_5,[2]_5,[3]_5,[4]_5$ and $\varphi(5)=4$. For instance, $2\cdot3=6\equiv1\pmod5$, so $[3]_5$ is the inverse of $[2]_5$. Euler's theorem also gives $2^4\equiv1\pmod5$.
 \end{example}
 
-\begin{example}[A fully worked application modulo $12$]
+\begin{example}[Counting units and applying Euler's theorem modulo $12$]
 For $m=12$, the greatest common divisors of the integers from $1$ to $12$ with $12$, in order, are
 \[
  \bigl(\gcd(1,12),\gcd(2,12),\ldots,\gcd(12,12)\bigr)
@@ -136,7 +284,7 @@ Hence the integers in this range that are relatively prime to $12$ are exactly $
 \]
 Equivalently, since the numbers not relatively prime to $12$ are those divisible by $2$ or $3$, inclusion--exclusion gives
 \[
- \varphi(12)=12-\frac{12}{2}-\frac{12}{3}+\frac{12}{6}=4.
+\varphi(12)=12-\frac{12}{2}-\frac{12}{3}+\frac{12}{6}=4.
 \]
 Now take $a=5$. Since $\gcd(5,12)=1$, Euler's theorem applies, with exponent $\varphi(12)=4$. Direct calculation verifies the conclusion:
 \[
@@ -145,6 +293,35 @@ Now take $a=5$. Since $\gcd(5,12)=1$, Euler's theorem applies, with exponent $\v
 \]
 \end{example}
 
+
+\begin{example}[Finding the last digit of a large power]
+To find the last digit of $7^{2025}$, work modulo $10$. Since $\gcd(7,10)=1$ and $\varphi(10)=4$, Euler's theorem gives $7^4\equiv1\pmod{10}$. As $2025=4\cdot506+1$,
+\[
+ 7^{2025}=(7^4)^{506}\cdot7\equiv1^{506}\cdot7\equiv7\pmod{10}.
+\]
+Therefore the last digit is $7$; no enormous integer needs to be computed.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,minimum width=1.8cm,minimum height=0.72cm}]
+    \node[fill=gray!12] at (0,1) {$[0]_{12}$};
+    \node[fill=green!25] at (2,1) {$[1]_{12}$};
+    \node[fill=gray!12] at (4,1) {$[2]_{12}$};
+    \node[fill=gray!12] at (6,1) {$[3]_{12}$};
+    \node[fill=gray!12] at (0,0) {$[4]_{12}$};
+    \node[fill=green!25] at (2,0) {$[5]_{12}$};
+    \node[fill=gray!12] at (4,0) {$[6]_{12}$};
+    \node[fill=green!25] at (6,0) {$[7]_{12}$};
+    \node[fill=gray!12] at (0,-1) {$[8]_{12}$};
+    \node[fill=gray!12] at (2,-1) {$[9]_{12}$};
+    \node[fill=gray!12] at (4,-1) {$[10]_{12}$};
+    \node[fill=green!25] at (6,-1) {$[11]_{12}$};
+    \node[draw=none,fill=none,minimum width=0pt] at (3,-2) {\small Green classes are units: $\gcd(a,12)=1$.};
+\end{tikzpicture}
+\caption{The four invertible residue classes modulo $12$ are $[1]_{12},[5]_{12},[7]_{12},[11]_{12}$.}
+\label{fig:units-mod12}
+\end{figure}
 The unit classes and their multiplicative characters are the algebraic starting point for Dirichlet $L$-functions, developed in a later section and in the course guide \textit{Guia2}.
 
 \subsection{Divisors and Abundant Numbers}
@@ -177,6 +354,39 @@ A positive integer $n$ is abundant if the sum of its proper positive divisors is
 The positive divisors of $12$ are $1,2,3,4,6,12$. Their sum is $\sigma(12)=28$, and the proper divisors sum to $1+2+3+4+6=16>12$. Thus $12$ is abundant.
 \end{example}
 
+
+\begin{example}[A larger abundant number from its factorization]
+Since $360=2^3\cdot3^2\cdot5$, the divisor-sum formula gives
+\[
+ \sigma(360)=(1+2+4+8)(1+3+9)(1+5)=15\cdot13\cdot6=1170.
+\]
+The sum of the proper positive divisors is $1170-360=810$, which exceeds $360$; hence $360$ is abundant. Factoring the integer lets us compute a sum over all its divisors without listing them one by one.
+\end{example}
+
+\begin{example}[Deficient, perfect, and abundant]
+The proper divisors of $8$ sum to $1+2+4=7<8$, so $8$ is deficient. For $28=2^2\cdot7$,
+\[
+ \sigma(28)=(1+2+4)(1+7)=56,
+\]
+so its proper divisors sum to $56-28=28$: $28$ is perfect. By comparison, $12$ is abundant because its proper divisors sum to $16>12$. These examples show the three possibilities when comparing the proper-divisor sum with the number itself.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={draw,circle,fill=green!12,minimum size=8mm,inner sep=2pt}]
+    \node (d1) at (0,0) {$1$};
+    \node (d2) at (-1.5,1) {$2$};
+    \node (d3) at (1.5,1) {$3$};
+    \node (d4) at (-1.5,2) {$4$};
+    \node (d6) at (0,2) {$6$};
+    \node (d12) at (0,3) {$12$};
+    \draw (d1)--(d2) (d1)--(d3);
+    \draw (d2)--(d4) (d2)--(d6) (d3)--(d6);
+    \draw (d4)--(d12) (d6)--(d12);
+\end{tikzpicture}
+\caption{The divisors of $12$ ordered by divisibility. Each upward edge multiplies by a prime without skipping an intermediate divisor.}
+\label{fig:divisor-lattice-12}
+\end{figure}
 \subsection{A First Look at the Distribution of Primes}
 
 \begin{definition}[Prime-counting function]
@@ -186,6 +396,32 @@ For real $x\geq2$, let
 \]
 \end{definition}
 
+
+\begin{example}[Finding all primes up to $30$]
+The primes not exceeding $30$ are
+\[
+ 2,3,5,7,11,13,17,19,23,29,
+\]
+so $\pi(30)=10$. To see why the sieve stops after crossing out multiples of $2$, $3$, and $5$, note that every composite $n\leq30$ has a prime divisor at most $\sqrt n\leq\sqrt{30}<6$. Thus any remaining integer greater than $1$ is prime.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=0.7cm]
+    \foreach \n in {1,...,30} {
+        \pgfmathtruncatemacro{\col}{mod(\n-1,10)}
+        \pgfmathtruncatemacro{\row}{int((\n-1)/10)}
+        \node[draw=black!35,fill=gray!10,rounded corners,minimum width=0.62cm,minimum height=0.48cm,inner sep=1pt] at (\col,-\row) {\small \n};
+    }
+    \foreach \n in {2,3,5,7,11,13,17,19,23,29} {
+        \pgfmathtruncatemacro{\col}{mod(\n-1,10)}
+        \pgfmathtruncatemacro{\row}{int((\n-1)/10)}
+        \node[draw=green!45!black,fill=green!25,rounded corners,minimum width=0.62cm,minimum height=0.48cm,inner sep=1pt] at (\col,-\row) {\small \n};
+    }
+\end{tikzpicture}
+\caption{The sieve of Eratosthenes up to $30$: green boxes mark the ten primes; $1$ is not prime.}
+\label{fig:sieve-to-30}
+\end{figure}
 \begin{theorem}[Prime number theorem]
 \[
  \pi(x)\sim\frac{x}{\log x}\qquad(x\to\infty),
